@@ -1,5 +1,5 @@
-// service worker mk-series-v1
-const CACHE = "mk-series-v1";
+// service worker mk-series-v3
+const CACHE = "mk-series-v3";
 const ARQUIVOS = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./tutorial.mp3"];
 
 self.addEventListener("install", (e) => {
@@ -18,7 +18,7 @@ self.addEventListener("fetch", (e) => {
   if (url.hostname.endsWith("supabase.co") ||
       url.hostname.includes("youtube") || url.hostname.includes("ytimg") ||
       url.hostname.includes("allorigins") || url.hostname.includes("codetabs") ||
-      url.hostname.includes("corsproxy")) {
+      url.hostname.includes("corsproxy") || url.hostname.includes("itunes.apple.com") || url.hostname.includes("mzstatic.com")) {
     return;
   }
   if (e.request.method !== "GET") return;
