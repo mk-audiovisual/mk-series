@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MK Séries — MK v1</title>
+<meta name="theme-color" content="#0b0b1e">
+<meta name="description" content="MK Séries: séries curtinhas dos canais oficiais no YouTube, com catálogo que se atualiza sozinho.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#0b0b1e;--bg2:#141432;--card:#1b1b3d;--txt:#fff;--mut:#b9b9d6;--gold:#f5c542;--acc:#6c5ce7}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+body{padding-bottom:86px}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+img{display:block}
+.topo{position:sticky;top:0;z-index:30;background:linear-gradient(180deg,#191946,#0b0b1e);padding:10px 14px 6px}
+.linha1{display:flex;align-items:center;gap:10px}
+.logo{font-weight:900;font-size:20px;white-space:nowrap}
+.logo b{color:var(--gold)}
+.selo{background:var(--gold);color:#111;font-weight:800;font-size:11px;border-radius:20px;padding:2px 8px}
+.btn-tut{margin-left:auto;background:rgba(255,255,255,.12);color:#fff;border-radius:20px;padding:7px 12px;font-size:13px;font-weight:700;white-space:nowrap}
+.busca{margin-top:10px;display:flex;align-items:center;gap:8px;background:#23235a;border-radius:12px;padding:0 14px;height:48px}
+.busca span{font-size:18px;opacity:.8}
+.busca input{flex:1;background:none;border:0;outline:0;color:#fff;font-size:16px;min-width:0}
+.busca input::placeholder{color:#9a9ac4}
+.abas{display:flex;gap:22px;overflow-x:auto;padding:12px 2px 4px;scrollbar-width:none}
+.abas::-webkit-scrollbar,.chips::-webkit-scrollbar,.fontes::-webkit-scrollbar{display:none}
+.aba{font-size:19px;font-weight:600;color:var(--mut);white-space:nowrap;padding:2px 0}
+.aba.ativa{color:#fff;font-weight:900}
+.chips{display:flex;gap:20px;overflow-x:auto;padding:10px 14px 2px;scrollbar-width:none}
+.chip{font-size:16px;color:var(--mut);white-space:nowrap;padding:7px 4px;border-radius:20px}
+.chip.ativo{background:#3d3d8f;color:#fff;font-weight:800;padding:7px 16px}
+.fontes{display:flex;gap:12px;overflow-x:auto;padding:14px;scrollbar-width:none}
+.fonte{min-width:150px;height:74px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:900;font-size:18px;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.45);position:relative;flex:0 0 auto}
+.fonte small{position:absolute;bottom:6px;font-size:10px;font-weight:700}
+.fonte .play{width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.92);color:#333;display:flex;align-items:center;justify-content:center;font-size:16px;text-shadow:none}
+.fonte.sel{outline:3px solid var(--gold);outline-offset:2px}
+.f-reel{background:linear-gradient(120deg,#e84393,#fdcb6e)}
+.f-box{background:linear-gradient(120deg,#6c5ce7,#fdcb6e)}
+.f-wave{background:linear-gradient(120deg,#a29bfe,#fdcb6e)}
+.sec{padding:4px 14px 0}
+.sec h2{font-size:18px;margin:14px 0 10px}
+.grade{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 10px;padding:0 14px}
+@media(min-width:700px){.grade{grid-template-columns:repeat(5,1fr)}}
+@media(min-width:1100px){.grade{grid-template-columns:repeat(7,1fr)}}
+.card{text-align:left;padding:0;min-width:0}
+.capa{position:relative;border-radius:10px;overflow:hidden;background:var(--card);aspect-ratio:3/4}
+.capa img{width:100%;height:100%;object-fit:cover}
+.capa .tag{position:absolute;top:6px;left:6px;background:rgba(0,0,0,.65);color:#fff;font-size:10px;font-weight:800;border-radius:6px;padding:2px 6px}
+.capa .fav{position:absolute;top:4px;right:4px;width:30px;height:30px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:16px;display:flex;align-items:center;justify-content:center}
+.capa .fav.on{color:var(--gold)}
+.capa .barra{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.3)}
+.capa .barra i{display:block;height:100%;background:var(--gold)}
+.card .tit{font-size:14px;font-weight:700;line-height:1.25;margin-top:7px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .sub{font-size:12px;color:var(--mut);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.estado{padding:34px 22px;text-align:center;color:var(--mut);font-size:15px;line-height:1.5}
+.estado .grande{font-size:40px;margin-bottom:8px}
+.btn{background:var(--acc);color:#fff;font-weight:800;border-radius:12px;padding:12px 20px;font-size:15px;display:inline-block}
+.btn.gold{background:var(--gold);color:#111}
+.btn.claro{background:rgba(255,255,255,.14)}
+.rodape{padding:26px 16px 8px;text-align:center;color:var(--mut);font-size:12px;line-height:1.6}
+.rodape b{color:#fff}
+.baixo{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#17173c;border-top:1px solid rgba(255,255,255,.08);display:grid;grid-template-columns:repeat(4,1fr);padding:8px 0 calc(8px + env(safe-area-inset-bottom))}
+.baixo button{display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--mut);font-size:13px;font-weight:600}
+.baixo button .ic{font-size:21px;line-height:1}
+.baixo button.ativo{color:#fff;font-weight:900}
+.modal{position:fixed;inset:0;z-index:60;background:rgba(4,4,16,.97);display:none;flex-direction:column;overflow-y:auto}
+.modal.aberto{display:flex}
+.modal .cab{display:flex;align-items:center;gap:10px;padding:12px 14px}
+.modal .cab .tit{flex:1;font-weight:800;font-size:16px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.fechar{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.14);font-size:19px;flex:0 0 auto;color:#fff}
+.player{width:100%;aspect-ratio:16/9;background:#000;flex:0 0 auto}
+.player iframe{width:100%;height:100%;border:0}
+.modal .acoes{display:flex;gap:10px;flex-wrap:wrap;padding:16px 14px}
+.modal .info{padding:0 14px 24px;color:var(--mut);font-size:14px;line-height:1.55}
+.tut{position:fixed;inset:0;z-index:70;background:rgba(4,4,16,.92);display:none;align-items:center;justify-content:center;padding:20px}
+.tut.aberto{display:flex}
+.tut .caixa{background:var(--bg2);border-radius:18px;padding:24px;max-width:480px;width:100%;max-height:90vh;overflow-y:auto}
+.tut h3{margin:0 0 12px;font-size:20px}
+.tut ol{margin:0 0 18px;padding-left:20px;line-height:1.65;color:#e6e6ff}
+.trava{position:fixed;inset:0;z-index:90;background:var(--bg);display:none;align-items:center;justify-content:center;text-align:center;padding:28px}
+.trava.aberta{display:flex}
+.trava .grande{font-size:52px}
+.perfil{padding:18px 14px}
+.perfil .bloco{background:var(--card);border-radius:14px;padding:16px;margin-bottom:12px;line-height:1.6;color:#e6e6ff}
+.perfil .bloco b{color:#fff}
+.catgrade{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:0 14px}
+.catbtn{border-radius:14px;padding:22px 14px;font-size:18px;font-weight:900;text-align:left;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.4)}
+.oculto{display:none!important}
+</style>
+</head>
+<body>
+
+<div class="trava" id="trava">
+  <div>
+    <div class="grande">🔒</div>
+    <h1>Sistema travado</h1>
+    <p style="color:var(--mut)">Este sistema foi travado pelo administrador.<br>Fale com o Claudinho para liberar o acesso.</p>
+  </div>
+</div>
+
+<header class="topo">
+  <div class="linha1">
+    <div class="logo"><b>MK</b> Séries</div>
+    <span class="selo">v1</span>
+    <button class="btn-tut" id="btnTut">▶ Aprenda comigo</button>
+  </div>
+  <div class="busca"><span>🔍</span><input id="busca" type="search" placeholder="Shorts" autocomplete="off"></div>
+  <nav class="abas" id="abas">
+    <button class="aba ativa" data-aba="inicio">Início</button>
+    <button class="aba" data-aba="dublado">Dublado</button>
+    <button class="aba" data-aba="ranking">Ranking</button>
+    <button class="aba" data-aba="novo">Novo</button>
+    <button class="aba" data-aba="categorias">Categorias</button>
+  </nav>
+</header>
+
+<div class="chips" id="chips">
+  <button class="chip ativo" data-cat="popular">Popular</button>
+  <button class="chip" data-cat="romance">Romance</button>
+  <button class="chip" data-cat="vinganca">Vingança</button>
+  <button class="chip" data-cat="traicao">Traição</button>
+  <button class="chip" data-cat="mafia">Máfia</button>
+  <button class="chip" data-cat="ceo">Bilionário</button>
+  <button class="chip" data-cat="guerra">Guerra épica</button>
+  <button class="chip" data-cat="familia">Família</button>
+</div>
+
+<div class="fontes" id="fontes">
+  <button class="fonte f-reel" data-fonte="reelshort"><span class="play">▶</span>ReelShort<small>canal oficial</small></button>
+  <button class="fonte f-box" data-fonte="dramabox"><span class="play">▶</span>DramaBox<small>canal oficial</small></button>
+  <button class="fonte f-wave" data-fonte="dramawave"><span class="play">▶</span>DramaWave<small>canal oficial</small></button>
+</div>
+
+<main id="conteudo">
+  <div class="estado" id="estado"><div class="grande">🍿</div>Carregando as séries dos canais oficiais...</div>
+  <div class="sec oculto" id="secContinuar"><h2>Continuar assistindo</h2></div>
+  <div class="grade" id="gradeContinuar"></div>
+  <div class="sec"><h2 id="tituloSecao">Popular</h2></div>
+  <div class="grade" id="grade"></div>
+  <div class="catgrade oculto" id="catgrade"></div>
+  <div class="perfil oculto" id="perfil"></div>
+  <div class="rodape">
+    Vídeos dos <b>canais oficiais</b> ReelShort, DramaBox e DramaWave no YouTube, pelo tocador oficial.<br>
+    Quando a série tiver só o começo liberado, o restante fica no aplicativo oficial da empresa.<br>
+    <b>Desenvolvido por Claudinho Maceió</b> · MK Séries v1
+  </div>
+</main>
+
+<nav class="baixo" id="baixo">
+  <button data-tela="shorts" class="ativo"><span class="ic">⬢</span>Shorts</button>
+  <button data-tela="filmes"><span class="ic">◎</span>Filmes</button>
+  <button data-tela="lista"><span class="ic">▦</span>Lista</button>
+  <button data-tela="perfil"><span class="ic">◉</span>Perfil</button>
+</nav>
+
+<div class="modal" id="modal">
+  <div class="cab">
+    <button class="fechar" id="fecharModal">✕</button>
+    <div class="tit" id="modalTit"></div>
+    <button class="fechar" id="modalFav">☆</button>
+  </div>
+  <div class="player" id="player"></div>
+  <div class="acoes">
+    <button class="btn gold" id="btnLista">＋ Minha lista</button>
+    <a class="btn claro" id="btnYoutube" href="#" target="_blank" rel="noopener" style="text-decoration:none">Abrir no YouTube</a>
+    <a class="btn claro" id="btnCanal" href="#" target="_blank" rel="noopener" style="text-decoration:none">Canal oficial</a>
+  </div>
+  <div class="info" id="modalInfo"></div>
+</div>
+
+<div class="tut" id="tut">
+  <div class="caixa">
+    <h3>Como usar o MK Séries</h3>
+    <ol>
+      <li>Na tela inicial, toque em uma capa para assistir. O vídeo abre aqui mesmo, pelo tocador oficial do YouTube.</li>
+      <li>Use a busca no topo para encontrar uma série pelo nome.</li>
+      <li>Em <b>Dublado</b>, ficam as séries em português. Em <b>Ranking</b>, as mais assistidas. Em <b>Novo</b>, as que acabaram de sair.</li>
+      <li>Toque nos cartões ReelShort, DramaBox e DramaWave para ver só as séries de cada empresa. Toque de novo para voltar a ver todas.</li>
+      <li>Toque na estrela da capa para guardar na sua <b>Lista</b>. O que você começar a assistir fica em <b>Continuar assistindo</b>, no ponto onde parou.</li>
+      <li>O catálogo se atualiza sozinho: vídeo novo nos canais oficiais entra aqui automaticamente.</li>
+    </ol>
+    <button class="btn gold" id="fecharTut" style="width:100%">Entendi</button>
+  </div>
+</div>
+
+<script>
+"use strict";
+/* MK Séries v1 — catálogo somente dos canais oficiais no YouTube
+   (RSS público + tocador oficial). ReelShort @reelshortapp ·
+   DramaBox @dramaboxapp + @dramaboxofficialpt (PT) ·
+   DramaWave @dramawaveapp + DramaWave - Séries Emocionantes (PT) */
+var CANAIS = [
+  { fonte:"reelshort", nome:"ReelShort", canal:"UCTP044C5E93eiI0xFM6eVUQ", handle:"@reelshortapp", pt:false },
+  { fonte:"dramabox",  nome:"DramaBox",  canal:"UC23wOTsr0ZZrZoyU2jWk6Kw", handle:"@dramaboxapp", pt:false },
+  { fonte:"dramawave", nome:"DramaWave", canal:"UC_hRrpo7A9MpCr9D28BIZRw", handle:"@dramawaveapp", pt:false },
+  { fonte:"dramabox",  nome:"DramaBox",  canal:null, seed:"7qKLN-t5q1Q", esperaNome:"DramaBox", handle:"@dramaboxofficialpt", pt:true },
+  { fonte:"dramawave", nome:"DramaWave", canal:null, seed:"S-nggtnvDNQ", esperaNome:"DramaWave", handle:"@dramawave-seriesemocionant-j7c", pt:true }
+];
+var PROXIES = [
+  function(u){ return "https://api.allorigins.win/raw?url=" + encodeURIComponent(u); },
+  function(u){ return "https://api.codetabs.com/v1/proxy?quest=" + encodeURIComponent(u); },
+  function(u){ return "https://corsproxy.io/?url=" + encodeURIComponent(u); }
+];
+var LS = { cat:"mk-series-catalogo-v1", fav:"mk-series-favoritos-v1", prog:"mk-series-progresso-v1", canais:"mk-series-canais-pt-v1", trava:"mk-series-trava-v1" };
+function lsGet(k, padrao){ try{ var v = localStorage.getItem(k); return v ? JSON.parse(v) : padrao; }catch(e){ return padrao; } }
+function lsSet(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+function esc(s){ return String(s||"").replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function semAcento(s){ return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,""); }
+
+var estado = { tela:"shorts", aba:"inicio", cat:"popular", fonte:null, busca:"", videos:[], carregando:false, atual:null };
+var favoritos = lsGet(LS.fav, {});
+var progresso = lsGet(LS.prog, {});
+
+var REGRAS = [
+  ["traicao",  ["traicao","betray","cheat","amante","divorc","divorce","infiel","affair","mistress"]],
+  ["vinganca", ["vinganca","revenge","renasc","reborn","renascimento","volta por cima","payback","vingar","humilhad"]],
+  ["mafia",    ["mafia","mafioso","cartel","gangster"]],
+  ["guerra",   ["guerra","alpha","alfa","wolf","lobo","dragon","dragao","king","rei ","rainha","queen","war","tribo","gigante","vampire","vampiro","lobisomem"]],
+  ["ceo",      ["ceo","bilionario","billionaire","milionario","millionaire","chefe","boss","herdeiro","heir","presidente","tycoon"]],
+  ["familia",  ["bebe","baby","filho","filha","mae","familia","family","gravida","pregnant","gemeos","twins"]],
+  ["romance",  ["romance","amor","love","noiva","bride","casamento","marriage","married","esposa","wife","marido","husband","coracao","heart","doce","sweet","apaixon"]]
+];
+var CAT_NOME = { popular:"Popular", romance:"Romance Doce", vinganca:"Vingança", traicao:"Traição", mafia:"Máfia", ceo:"Bilionário", guerra:"Guerra épica", familia:"Família" };
+function categoriaDe(titulo){
+  var t = " " + semAcento(titulo) + " ";
+  for (var i=0;i<REGRAS.length;i++){
+    var palavras = REGRAS[i][1];
+    for (var j=0;j<palavras.length;j++){ if (t.indexOf(palavras[j]) !== -1) return REGRAS[i][0]; }
+  }
+  return "romance";
+}
+function ehDublado(v){ return v.pt || /dublad|dubbed|portugues/.test(semAcento(v.titulo)); }
+function ehFilme(v){ return /\bfull\b|completo|complete|movie|filme|full episode/.test(semAcento(v.titulo)); }
+
+function fetchTexto(url, ms){
+  return new Promise(function(resolve, reject){
+    var ctrl = ("AbortController" in window) ? new AbortController() : null;
+    var t = setTimeout(function(){ if(ctrl) ctrl.abort(); reject(new Error("tempo")); }, ms || 12000);
+    fetch(url, ctrl ? {signal:ctrl.signal} : {}).then(function(r){
+      clearTimeout(t);
+      if(!r.ok) throw new Error("http " + r.status);
+      return r.text();
+    }).then(resolve, reject);
+  });
+}
+function rssDoCanal(canalId){
+  var url = "https://www.youtube.com/feeds/videos.xml?channel_id=" + canalId;
+  var tentativas = [url].concat(PROXIES.map(function(p){ return p(url); }));
+  var i = 0;
+  function tenta(){
+    if (i >= tentativas.length) return Promise.reject(new Error("sem acesso ao feed"));
+    return fetchTexto(tentativas[i++]).then(function(txt){
+      if (txt.indexOf("<feed") === -1 && txt.indexOf("<entry") === -1) throw new Error("feed inválido");
+      return txt;
+    }).catch(tenta);
+  }
+  return tenta();
+}
+function parseFeed(xml, canal){
+  var doc = new DOMParser().parseFromString(xml, "text/xml");
+  var entries = doc.getElementsByTagName("entry");
+  var out = [];
+  for (var i=0;i<entries.length;i++){
+    var e = entries[i];
+    function txt(tag){ var n = e.getElementsByTagName(tag)[0]; return n ? (n.textContent||"").trim() : ""; }
+    var id = txt("yt:videoId") || txt("videoId");
+    if (!id){
+      var link = e.getElementsByTagName("link")[0];
+      var href = link ? (link.getAttribute("href")||"") : "";
+      var m = href.match(/[?&]v=([\w-]{6,})/); if (m) id = m[1];
+    }
+    if (!id) continue;
+    var titulo = txt("title");
+    var stats = e.getElementsByTagName("media:statistics")[0] || e.getElementsByTagName("statistics")[0];
+    var views = stats ? parseInt(stats.getAttribute("views")||"0",10) || 0 : 0;
+    var thumb = e.getElementsByTagName("media:thumbnail")[0] || e.getElementsByTagName("thumbnail")[0];
+    var capa = thumb ? (thumb.getAttribute("url")||"") : "";
+    if (!capa) capa = "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg";
+    out.push({
+      id:id, titulo:titulo, capa:capa, views:views,
+      data: Date.parse(txt("published")) || 0,
+      fonte:canal.fonte, nome:canal.nome, pt:!!canal.pt, handle:canal.handle,
+      cat:categoriaDe(titulo)
+    });
+  }
+  return out;
+}
+function resolverCanalPT(canal){
+  var salvos = lsGet(LS.canais, {});
+  if (salvos[canal.handle]) { canal.canal = salvos[canal.handle]; return Promise.resolve(canal); }
+  var url = "https://www.youtube.com/oembed?url=" + encodeURIComponent("https://www.youtube.com/watch?v=" + canal.seed) + "&format=json";
+  return fetchTexto(url, 10000).then(function(txt){
+    var j = JSON.parse(txt);
+    var m = String(j.author_url||"").match(/channel\/(UC[\w-]+)/);
+    if (!m) throw new Error("canal não resolvido");
+    if (canal.esperaNome && String(j.author_name||"").indexOf(canal.esperaNome) === -1) throw new Error("canal inesperado");
+    canal.canal = m[1];
+    salvos[canal.handle] = m[1]; lsSet(LS.canais, salvos);
+    return canal;
+  });
+}
+function carregarCatalogo(forcar){
+  if (estado.carregando) return;
+  var cache = lsGet(LS.cat, null);
+  if (cache && cache.videos && cache.videos.length){
+    estado.videos = cache.videos;
+    render();
+    if (!forcar && Date.now() - (cache.quando||0) < 30*60*1000) return;
+  }
+  estado.carregando = true;
+  if (!estado.videos.length) mostrarEstado("🍿", "Carregando as séries dos canais oficiais...");
+  var jobs = CANAIS.map(function(canal){
+    var pronto = canal.canal ? Promise.resolve(canal) : resolverCanalPT(canal);
+    return pronto.then(function(c){ return rssDoCanal(c.canal).then(function(xml){ return parseFeed(xml, c); }); })
+                 .catch(function(){ return []; });
+  });
+  Promise.all(jobs).then(function(listas){
+    estado.carregando = false;
+    var mapa = {};
+    listas.forEach(function(l){ l.forEach(function(v){ if(!mapa[v.id] || v.pt) mapa[v.id] = v; }); });
+    var videos = Object.keys(mapa).map(function(k){ return mapa[k]; });
+    if (videos.length){
+      estado.videos = videos;
+      lsSet(LS.cat, { quando:Date.now(), videos:videos });
+    }
+    render();
+  }).catch(function(){ estado.carregando = false; render(); });
+}
+
+function filtrar(){
+  var lista = estado.videos.slice();
+  if (estado.tela === "filmes") lista = lista.filter(ehFilme);
+  if (estado.fonte) lista = lista.filter(function(v){ return v.fonte === estado.fonte; });
+  if (estado.aba === "dublado") lista = lista.filter(ehDublado);
+  if (estado.cat !== "popular") lista = lista.filter(function(v){ return v.cat === estado.cat; });
+  if (estado.busca){
+    var q = semAcento(estado.busca);
+    lista = lista.filter(function(v){ return semAcento(v.titulo).indexOf(q) !== -1 || semAcento(v.nome).indexOf(q) !== -1; });
+  }
+  if (estado.aba === "ranking" || estado.cat === "popular"){
+    lista.sort(function(a,b){ return (b.views - a.views) || (b.data - a.data); });
+  } else {
+    lista.sort(function(a,b){ return b.data - a.data; });
+  }
+  if (estado.aba === "inicio" && !estado.fonte && !estado.busca && estado.cat === "popular" && estado.tela === "shorts"){
+    var porFonte = { reelshort:[], dramabox:[], dramawave:[] };
+    lista.forEach(function(v){ (porFonte[v.fonte]||porFonte.reelshort).push(v); });
+    var mista = [], ordem = ["dramabox","reelshort","dramawave"], resta = true;
+    while (resta){
+      resta = false;
+      ordem.forEach(function(f){ if (porFonte[f].length){ mista.push(porFonte[f].shift()); resta = true; } });
+    }
+    lista = mista;
+  }
+  return lista;
+}
+
+var $ = function(id){ return document.getElementById(id); };
+function mostrarEstado(icone, texto){
+  var e = $("estado");
+  e.innerHTML = '<div class="grande">' + icone + '</div>' + esc(texto);
+  e.classList.remove("oculto");
+}
+function cardHTML(v, extra){
+  var fav = !!favoritos[v.id];
+  var p = progresso[v.id];
+  var pct = (p && p.dur > 0) ? Math.min(100, Math.round(100 * (p.seg||0) / p.dur)) : 0;
+  return '<button class="card" data-id="' + esc(v.id) + '">' +
+    '<div class="capa"><img loading="lazy" src="' + esc(v.capa) + '" alt="">' +
+    '<span class="tag">' + esc(v.nome) + (ehDublado(v) ? " · Dublado" : "") + '</span>' +
+    '<span class="fav' + (fav ? " on" : "") + '" data-fav="' + esc(v.id) + '">' + (fav ? "★" : "☆") + '</span>' +
+    (pct > 2 ? '<span class="barra"><i style="width:' + pct + '%"></i></span>' : "") +
+    '</div>' +
+    '<div class="tit">' + esc(v.titulo) + '</div>' +
+    '<div class="sub">' + esc(extra || CAT_NOME[v.cat] || v.nome) + '</div>' +
+  '</button>';
+}
+function ligarCards(container){
+  container.querySelectorAll(".card").forEach(function(card){
+    card.addEventListener("click", function(ev){
+      var favBtn = ev.target.closest ? ev.target.closest("[data-fav]") : null;
+      var id = card.getAttribute("data-id");
+      if (favBtn){ ev.stopPropagation(); alternarFav(id); return; }
+      abrirVideo(id);
+    });
+  });
+}
+function acharVideo(id){
+  var v = estado.videos.filter(function(x){ return x.id === id; })[0];
+  if (v) return v;
+  var f = favoritos[id] || progresso[id];
+  if (f) return { id:id, titulo:f.titulo, capa:f.capa, fonte:f.fonte, nome:f.nome, pt:f.pt, handle:f.handle||"", cat:categoriaDe(f.titulo), views:0, data:0 };
+  return null;
+}
+function listaContinuar(limite){
+  var cont = Object.keys(progresso).map(function(id){ return acharVideo(id); }).filter(Boolean)
+    .sort(function(a,b){ return (progresso[b.id].quando||0) - (progresso[a.id].quando||0); });
+  return limite ? cont.slice(0, limite) : cont;
+}
+function render(){
+  var grade = $("grade"), gradeCont = $("gradeContinuar"), secCont = $("secContinuar");
+  var catgrade = $("catgrade"), perfil = $("perfil"), estadoEl = $("estado");
+  grade.innerHTML = ""; gradeCont.innerHTML = "";
+  catgrade.classList.add("oculto"); perfil.classList.add("oculto"); secCont.classList.add("oculto");
+
+  if (estado.tela === "perfil"){ estadoEl.classList.add("oculto"); renderPerfil(); return; }
+  if (estado.tela === "lista"){
+    var cont = listaContinuar(0);
+    var favs = Object.keys(favoritos).map(function(id){ return acharVideo(id); }).filter(Boolean)
+      .sort(function(a,b){ return (favoritos[b.id].quando||0) - (favoritos[a.id].quando||0); });
+    $("tituloSecao").textContent = "Minha lista";
+    if (cont.length){
+      secCont.classList.remove("oculto");
+      gradeCont.innerHTML = cont.map(function(v){ return cardHTML(v, "Continuar de onde parou"); }).join("");
+      ligarCards(gradeCont);
+    }
+    if (!favs.length && !cont.length){
+      mostrarEstado("⭐", "Sua lista está vazia. Toque na estrela de uma capa para guardar a série aqui.");
+      return;
+    }
+    estadoEl.classList.add("oculto");
+    grade.innerHTML = favs.map(function(v){ return cardHTML(v); }).join("");
+    ligarCards(grade);
+    return;
+  }
+  if (estado.aba === "categorias" && !estado.busca){
+    estadoEl.classList.add("oculto");
+    $("tituloSecao").textContent = "Categorias";
+    var cores = { romance:"linear-gradient(120deg,#e84393,#fd79a8)", vinganca:"linear-gradient(120deg,#d63031,#e17055)", traicao:"linear-gradient(120deg,#6c5ce7,#a29bfe)", mafia:"linear-gradient(120deg,#2d3436,#636e72)", ceo:"linear-gradient(120deg,#b8860b,#f5c542)", guerra:"linear-gradient(120deg,#0984e3,#00cec9)", familia:"linear-gradient(120deg,#00b894,#55efc4)" };
+    catgrade.innerHTML = Object.keys(cores).map(function(c){
+      var n = estado.videos.filter(function(v){ return v.cat === c; }).length;
+      return '<button class="catbtn" data-catbtn="' + c + '" style="background:' + cores[c] + '">' + CAT_NOME[c] + '<br><small style="font-size:13px;font-weight:700">' + n + ' séries</small></button>';
+    }).join("");
+    catgrade.classList.remove("oculto");
+    catgrade.querySelectorAll("[data-catbtn]").forEach(function(b){
+      b.addEventListener("click", function(){ escolherCat(b.getAttribute("data-catbtn")); escolherAba("inicio"); });
+    });
+    return;
+  }
+  var lista = filtrar();
+  var titulos = { inicio: CAT_NOME[estado.cat] || "Popular", dublado:"Dublado em português", ranking:"Ranking — mais assistidas", novo:"Novo — acabou de sair" };
+  $("tituloSecao").textContent = estado.busca ? 'Busca: "' + estado.busca + '"' :
+    (estado.tela === "filmes" ? "Filmes e episódios completos" : (titulos[estado.aba] || "Popular")) +
+    (estado.fonte ? " · " + estado.fonte.replace("reelshort","ReelShort").replace("dramabox","DramaBox").replace("dramawave","DramaWave") : "");
+
+  if (estado.tela === "shorts" && estado.aba === "inicio" && !estado.busca && !estado.fonte){
+    var cont2 = listaContinuar(6);
+    if (cont2.length){
+      secCont.classList.remove("oculto");
+      gradeCont.innerHTML = cont2.map(function(v){ return cardHTML(v, "Continuar de onde parou"); }).join("");
+      ligarCards(gradeCont);
+    }
+  }
+  if (!lista.length){
+    if (estado.carregando) mostrarEstado("🍿", "Carregando as séries dos canais oficiais...");
+    else if (!estado.videos.length) mostrarEstado("📡", "Não consegui carregar o catálogo agora. Confira a internet e toque em atualizar no Perfil.");
+    else mostrarEstado("🔍", "Nenhuma série encontrada aqui. Tente outra busca ou categoria.");
+    return;
+  }
+  estadoEl.classList.add("oculto");
+  grade.innerHTML = lista.slice(0, 90).map(function(v){ return cardHTML(v); }).join("");
+  ligarCards(grade);
+}
+function renderPerfil(){
+  var perfil = $("perfil");
+  var cache = lsGet(LS.cat, null);
+  var quando = cache && cache.quando ? new Date(cache.quando).toLocaleString("pt-BR") : "—";
+  perfil.innerHTML =
+    '<div class="bloco"><b>MK Séries v1</b><br>Catálogo com ' + estado.videos.length + ' vídeos dos canais oficiais ReelShort, DramaBox e DramaWave no YouTube.<br>Última atualização: ' + esc(quando) + '</div>' +
+    '<div class="bloco"><b>Minha lista:</b> ' + Object.keys(favoritos).length + ' séries guardadas<br><b>Continuar assistindo:</b> ' + Object.keys(progresso).length + ' séries começadas</div>' +
+    '<div class="bloco">Os vídeos tocam pelo tocador oficial do YouTube. Quando uma série tiver só o começo liberado no canal, o restante fica no aplicativo oficial da empresa.</div>' +
+    '<button class="btn gold" id="btnAtualizar" style="width:100%;margin-bottom:10px">↻ Atualizar catálogo agora</button>' +
+    '<button class="btn claro" id="btnLimpar" style="width:100%">Limpar lista e progresso</button>';
+  perfil.classList.remove("oculto");
+  $("btnAtualizar").addEventListener("click", function(){ carregarCatalogo(true); });
+  $("btnLimpar").addEventListener("click", function(){
+    if (!confirm("Limpar sua lista e o continuar assistindo deste aparelho?")) return;
+    favoritos = {}; progresso = {}; lsSet(LS.fav, favoritos); lsSet(LS.prog, progresso); render();
+  });
+}
+
+function alternarFav(id){
+  var v = acharVideo(id); if (!v) return;
+  if (favoritos[id]) delete favoritos[id];
+  else favoritos[id] = { titulo:v.titulo, capa:v.capa, fonte:v.fonte, nome:v.nome, pt:v.pt, handle:v.handle, quando:Date.now() };
+  lsSet(LS.fav, favoritos);
+  render(); atualizarModalFav();
+}
+
+var ytPlayer = null, ytTimer = null, ytPronto = false;
+window.onYouTubeIframeAPIReady = function(){ ytPronto = true; };
+(function(){ var s = document.createElement("script"); s.src = "https://www.youtube.com/iframe_api"; document.head.appendChild(s); })();
+function abrirVideo(id){
+  var v = acharVideo(id); if (!v) return;
+  estado.atual = v;
+  $("modalTit").textContent = v.titulo;
+  $("modalInfo").innerHTML = "<b style='color:#fff'>" + esc(v.nome) + "</b> · canal oficial " + esc(v.handle||"") + " no YouTube" +
+    (ehDublado(v) ? " · Dublado" : "") + "<br>Se a série tiver só o começo liberado aqui, o restante está no aplicativo oficial da " + esc(v.nome) + ".";
+  $("btnYoutube").href = "https://www.youtube.com/watch?v=" + encodeURIComponent(id);
+  $("btnCanal").href = "https://www.youtube.com/" + encodeURIComponent(v.handle || "");
+  atualizarModalFav();
+  $("modal").classList.add("aberto");
+  document.body.style.overflow = "hidden";
+  var inicio = Math.floor((progresso[id] && progresso[id].seg) || 0);
+  if (inicio < 5) inicio = 0;
+  if (ytPronto && window.YT && YT.Player){
+    $("player").innerHTML = '<div id="ytAlvo"></div>';
+    if (ytPlayer && ytPlayer.destroy) { try{ ytPlayer.destroy(); }catch(e){} ytPlayer = null; }
+    ytPlayer = new YT.Player("ytAlvo", {
+      host:"https://www.youtube-nocookie.com",
+      videoId:id,
+      playerVars:{ autoplay:1, rel:0, playsinline:1, start:inicio },
+      events:{ onStateChange:function(ev){ if (ev.data === 1) comecarSalvar(); } }
+    });
+  } else {
+    $("player").innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) +
+      '?autoplay=1&rel=0&playsinline=1' + (inicio ? "&start=" + inicio : "") +
+      '" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Vídeo oficial"></iframe>';
+    salvarProgresso(id, Math.max(inicio, 1), 0);
+  }
+}
+function comecarSalvar(){
+  clearInterval(ytTimer);
+  ytTimer = setInterval(function(){
+    if (!estado.atual || !ytPlayer || !ytPlayer.getCurrentTime) return;
+    try{
+      var seg = ytPlayer.getCurrentTime() || 0;
+      var dur = ytPlayer.getDuration() || 0;
+      if (seg > 3) salvarProgresso(estado.atual.id, seg, dur);
+    }catch(e){}
+  }, 4000);
+}
+function salvarProgresso(id, seg, dur){
+  var v = acharVideo(id); if (!v) return;
+  if (dur > 0 && seg > dur - 15){ delete progresso[id]; }
+  else progresso[id] = { titulo:v.titulo, capa:v.capa, fonte:v.fonte, nome:v.nome, pt:v.pt, handle:v.handle, seg:seg, dur:dur, quando:Date.now() };
+  lsSet(LS.prog, progresso);
+}
+function fecharVideo(){
+  clearInterval(ytTimer);
+  if (estado.atual && ytPlayer && ytPlayer.getCurrentTime){
+    try{ var seg = ytPlayer.getCurrentTime()||0, dur = ytPlayer.getDuration()||0; if (seg > 3) salvarProgresso(estado.atual.id, seg, dur); }catch(e){}
+  }
+  if (ytPlayer && ytPlayer.destroy){ try{ ytPlayer.destroy(); }catch(e){} ytPlayer = null; }
+  $("player").innerHTML = "";
+  $("modal").classList.remove("aberto");
+  document.body.style.overflow = "";
+  estado.atual = null;
+  render();
+}
+function atualizarModalFav(){
+  if (!estado.atual) return;
+  var on = !!favoritos[estado.atual.id];
+  $("modalFav").textContent = on ? "★" : "☆";
+  $("modalFav").style.color = on ? "var(--gold)" : "#fff";
+  $("btnLista").textContent = on ? "✓ Na minha lista" : "＋ Minha lista";
+}
+
+function escolherAba(aba){
+  estado.aba = aba;
+  document.querySelectorAll("#abas .aba").forEach(function(b){ b.classList.toggle("ativa", b.getAttribute("data-aba") === aba); });
+  if (estado.tela === "perfil" || estado.tela === "lista") escolherTela("shorts", true);
+  render();
+}
+function escolherCat(cat){
+  estado.cat = cat;
+  document.querySelectorAll("#chips .chip").forEach(function(b){ b.classList.toggle("ativo", b.getAttribute("data-cat") === cat); });
+  render();
+}
+function escolherTela(tela, semRender){
+  estado.tela = tela;
+  document.querySelectorAll("#baixo button").forEach(function(b){ b.classList.toggle("ativo", b.getAttribute("data-tela") === tela); });
+  window.scrollTo(0,0);
+  if (!semRender) render();
+}
+document.querySelectorAll("#abas .aba").forEach(function(b){ b.addEventListener("click", function(){ escolherAba(b.getAttribute("data-aba")); }); });
+document.querySelectorAll("#chips .chip").forEach(function(b){ b.addEventListener("click", function(){ escolherCat(b.getAttribute("data-cat")); }); });
+document.querySelectorAll("#baixo button").forEach(function(b){ b.addEventListener("click", function(){ escolherTela(b.getAttribute("data-tela")); }); });
+document.querySelectorAll("#fontes .fonte").forEach(function(b){
+  b.addEventListener("click", function(){
+    var f = b.getAttribute("data-fonte");
+    estado.fonte = (estado.fonte === f) ? null : f;
+    document.querySelectorAll("#fontes .fonte").forEach(function(x){ x.classList.toggle("sel", x.getAttribute("data-fonte") === estado.fonte); });
+    render();
+  });
+});
+var buscaTimer = null;
+$("busca").addEventListener("input", function(){
+  clearTimeout(buscaTimer);
+  var valor = this.value;
+  buscaTimer = setTimeout(function(){ estado.busca = valor.trim(); render(); }, 250);
+});
+$("fecharModal").addEventListener("click", fecharVideo);
+$("modalFav").addEventListener("click", function(){ if (estado.atual) alternarFav(estado.atual.id); });
+$("btnLista").addEventListener("click", function(){ if (estado.atual) alternarFav(estado.atual.id); });
+document.addEventListener("keydown", function(e){ if (e.key === "Escape"){ fecharVideo(); $("tut").classList.remove("aberto"); } });
+
+var tutAudio = null;
+$("btnTut").addEventListener("click", function(){
+  $("tut").classList.add("aberto");
+  try{
+    if (!tutAudio) tutAudio = new Audio("tutorial.mp3");
+    tutAudio.currentTime = 0;
+    var p = tutAudio.play(); if (p && p.catch) p.catch(function(){});
+  }catch(e){}
+});
+$("fecharTut").addEventListener("click", function(){
+  $("tut").classList.remove("aberto");
+  if (tutAudio){ try{ tutAudio.pause(); }catch(e){} }
+});
+
+/* Trava da Central (código mk-series) */
+var SB_URL = "https://pxgseazqbdsiqinrosio.supabase.co";
+var SB_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB4Z3NlYXpxYmRzaXFpbnJvc2lvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5MTMwNzksImV4cCI6MjExMjQ4OTA3OX0.D00byY4-gl_cq_DErYjOj2E335kQTkjDSz4e8VXgTPo";
+function aplicarTrava(travado){ $("trava").classList.toggle("aberta", !!travado); if (travado && estado.atual) fecharVideo(); }
+function conferirTrava(){
+  var cache = lsGet(LS.trava, null);
+  if (cache && cache.travado === true) aplicarTrava(true);
+  fetch(SB_URL + "/rest/v1/sistemas?codigo=eq.mk-series&select=travado", {
+    headers:{ apikey:SB_KEY, Authorization:"Bearer " + SB_KEY }, cache:"no-store"
+  }).then(function(r){ return r.ok ? r.json() : null; }).then(function(rows){
+    if (!rows) return;
+    var travado = !!(rows[0] && rows[0].travado === true);
+    lsSet(LS.trava, { travado:travado, ts:Date.now() });
+    aplicarTrava(travado);
+  }).catch(function(){});
+}
+conferirTrava();
+setInterval(conferirTrava, 60000);
+document.addEventListener("visibilitychange", function(){
+  if (!document.hidden){ conferirTrava(); carregarCatalogo(false); }
+});
+
+carregarCatalogo(false);
+if ("serviceWorker" in navigator){
+  window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); });
+}
+</script>
+</body>
+</html>
