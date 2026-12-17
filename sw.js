@@ -1,5 +1,5 @@
-// service worker mk-series-v3
-const CACHE = "mk-series-v3";
+// service worker mk-series-v4
+const CACHE = "mk-series-v4";
 const ARQUIVOS = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./tutorial.mp3"];
 
 self.addEventListener("install", (e) => {

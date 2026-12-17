@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>MK Séries — MK v3</title>
+<title>MK Séries — MK v4</title>
 <meta name="theme-color" content="#0b0b1e">
 <meta name="description" content="MK Séries: séries curtinhas dos canais oficiais no YouTube, com catálogo que se atualiza sozinho.">
 <link rel="manifest" href="manifest.webmanifest">
@@ -127,6 +127,30 @@ img{display:block}
 .btn-voltar-det{position:absolute;left:10px;top:10px;z-index:5;width:42px;height:42px;border-radius:50%;background:rgba(0,0,0,.65);color:#fff;font-size:19px}
 .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:80;background:#23235a;color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:24px;padding:11px 18px;font-size:14px;font-weight:700;display:none;max-width:90vw;text-align:center}
 .toast.aberto{display:block}
+
+.btn-tv{position:absolute;right:60px;bottom:10px;z-index:5;height:42px;padding:0 14px;border-radius:24px;background:rgba(0,0,0,.72);color:#fff;font-size:14px;font-weight:800;display:flex;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.35)}
+.acoes4{flex-wrap:wrap}
+.tvmodal{position:fixed;inset:0;z-index:75;background:rgba(4,4,16,.94);display:none;align-items:flex-end;justify-content:center}
+.tvmodal.aberto{display:flex}
+.tvcaixa{background:var(--bg2);border-radius:22px 22px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));width:100%;max-width:640px;max-height:92vh;overflow-y:auto}
+.tvcaixa h3{margin:0 0 6px;font-size:21px}
+.tvcaixa .sub{color:var(--mut);line-height:1.55;font-size:14px;margin-bottom:14px}
+.tvop{display:flex;flex-direction:column;gap:10px}
+.tvop .btn{text-align:center;text-decoration:none}
+.tvqr{display:flex;gap:16px;align-items:center;background:var(--card);border-radius:16px;padding:16px;margin:14px 0;flex-wrap:wrap}
+.tvqr img{width:150px;height:150px;background:#fff;border-radius:10px;padding:6px}
+.tvqr .cod{font-size:24px;font-weight:900;letter-spacing:1px;word-break:break-all}
+.tvqr .link{color:var(--mut);font-size:13px;word-break:break-all;line-height:1.5}
+.tvinst{background:var(--card);border-radius:14px;padding:14px 16px;margin-top:12px;line-height:1.65;color:#e6e6ff;font-size:14px}
+.tvinst b{color:#fff}
+.tvinst ol{margin:6px 0 0;padding-left:20px}
+.tvcode{display:flex;gap:10px;margin-top:12px}
+.tvcode input{flex:1;min-width:0;background:#23235a;border:1px solid rgba(255,255,255,.25);border-radius:12px;color:#fff;padding:12px;font-size:16px;text-transform:uppercase}
+body.modo-tv{font-size:18px}
+body.modo-tv .baixo{display:none}
+body.modo-tv .grade{grid-template-columns:repeat(5,1fr)}
+@media(min-width:1100px){body.modo-tv .grade{grid-template-columns:repeat(7,1fr)}}
+body.modo-tv .player{max-height:78vh}
 .oculto{display:none!important}
 </style>
 </head>
@@ -143,7 +167,7 @@ img{display:block}
 <header class="topo">
   <div class="linha1">
     <div class="logo"><b>MK</b> Séries</div>
-    <span class="selo">v3</span>
+    <span class="selo">v4</span>
     <button class="btn-tut" id="btnTut">▶ Aprenda comigo</button>
   </div>
   <div class="busca"><span>🔍</span><input id="busca" type="search" placeholder="Shorts" autocomplete="off"></div>
@@ -193,7 +217,7 @@ img{display:block}
   <div class="rodape">
     Vídeos dos <b>canais oficiais</b> ReelShort, DramaBox, DramaWave, Sua Novela, NetShort, ShortMax, FreeReels e FlexTV no YouTube, pelo tocador oficial.<br>
     Quando a série tiver só o começo liberado, o restante fica no aplicativo oficial da empresa.<br>
-    <b>Desenvolvido por Claudinho Maceió</b> · MK Séries v3
+    <b>Desenvolvido por Claudinho Maceió</b> · MK Séries v4
   </div>
 </main>
 
@@ -208,6 +232,7 @@ img{display:block}
   <div class="playerwrap" id="playerWrap">
     <button class="btn-voltar-det" id="fecharModal" aria-label="Voltar">‹</button>
     <div class="player" id="player"></div>
+    <button class="btn-tv" id="btnTVPlayer" aria-label="Espelhar para TV" title="Espelhar para TV">📺 TV</button>
     <button class="btn-full" id="btnFull" aria-label="Tela cheia e girar" title="Tela cheia e girar">⛶</button>
   </div>
   <div class="detalhe">
@@ -224,6 +249,7 @@ img{display:block}
       <a class="acao4" id="btnDownload" href="#" target="_blank" rel="noopener" style="text-decoration:none"><span class="ic">⬇</span>Download</a>
       <button class="acao4" id="btnFeedback"><span class="ic">◉</span>Feedback</button>
       <button class="acao4" id="btnCompartilhar"><span class="ic">↗</span>Compartilhar</button>
+      <button class="acao4" id="btnTVDetalhe"><span class="ic">📺</span>Espelhar TV</button>
     </div>
     <div class="det-h">Linguagem</div>
     <div class="langrow">
@@ -246,6 +272,41 @@ img{display:block}
     <div class="gostar-row" id="gostarRow"></div>
   </div>
 </div>
+<div class="tvmodal" id="tvModal" role="dialog" aria-label="Espelhar para TV">
+  <div class="tvcaixa">
+    <div style="display:flex;align-items:center;gap:10px"><h3 style="flex:1">📺 Espelhar para TV</h3><button class="fechar" id="fecharTV" aria-label="Fechar">✕</button></div>
+    <div class="sub" id="tvSub">Assista na televisão pelo caminho oficial do seu aparelho. O celular e a TV precisam estar na mesma rede Wi-Fi.</div>
+    <div class="tvop">
+      <button class="btn gold" id="btnPresentation">Transmitir para a TV (navegador)</button>
+      <a class="btn" id="btnChromecast" href="#" target="_blank" rel="noopener">Chromecast pelo YouTube oficial</a>
+      <button class="btn claro" id="btnCopiarLinkTV">Copiar link para abrir na TV</button>
+      <a class="btn claro" id="btnAbrirLinkTV" href="#" target="_blank" rel="noopener">Abrir o link da TV agora</a>
+    </div>
+    <div class="tvqr">
+      <img id="tvQR" alt="QR Code para abrir o MK Séries na TV">
+      <div style="flex:1;min-width:200px">
+        <div style="color:var(--mut);font-size:13px;font-weight:700">Aponte a câmera do celular ou digite na TV</div>
+        <div class="cod" id="tvCodigo">MK-TV</div>
+        <div class="link" id="tvLink"></div>
+      </div>
+    </div>
+    <div class="tvinst"><b>Android / Chromecast</b><ol>
+      <li>Conecte o celular e a TV ou Chromecast na mesma rede Wi-Fi.</li>
+      <li>Toque em <b>Chromecast pelo YouTube oficial</b> para abrir o vídeo no YouTube.</li>
+      <li>No YouTube, toque no ícone de transmissão (retângulo com ondas) e escolha a sua TV.</li>
+      <li>Para espelhar a tela inteira: abra as configurações rápidas do Android, toque em <b>Transmitir / Espelhar tela / Smart View</b> e escolha a TV.</li></ol></div>
+    <div class="tvinst"><b>iPhone / AirPlay</b><ol>
+      <li>Conecte o iPhone e a Apple TV ou TV compatível na mesma rede Wi-Fi.</li>
+      <li>Abra a Central de Controle e toque em <b>Espelhamento de Tela</b>.</li>
+      <li>Escolha a sua TV. Para parar, volte à Central de Controle e toque em <b>Parar Espelhamento</b>.</li>
+      <li>No Safari, ao assistir a um vídeo compatível, o ícone do AirPlay também pode aparecer no tocador.</li></ol></div>
+    <div class="tvinst"><b>Smart TV (sem espelhar)</b><ol>
+      <li>Abra o navegador da Smart TV e digite o link mostrado acima, ou aponte a câmera do celular para o QR Code.</li>
+      <li>O MK Séries abre em <b>Modo TV</b>, com letras e capas maiores.</li>
+      <li>Se a TV pedir um código, digite o código mostrado acima no Perfil, em <b>Abrir com código da TV</b>.</li></ol></div>
+    <div class="tvinst" id="tvAviso">A transmissão direta pelo navegador depende do aparelho e da TV. Se o botão de transmitir não encontrar a TV, use o Chromecast pelo YouTube oficial, o espelhamento do celular ou o link com QR Code.</div>
+  </div>
+</div>
 <div class="toast" id="toast"></div>
 
 <div class="tut" id="tut">
@@ -257,7 +318,7 @@ img{display:block}
       <li>Em <b>Dublado</b>, ficam as séries em português. Em <b>Ranking</b>, as mais assistidas. Em <b>Novo</b>, as que acabaram de sair.</li>
       <li>Toque nos cartões das plataformas, ou na aba Plataforma, para ver só as séries de cada empresa. Toque de novo para voltar a ver todas.</li>
       <li>Toque na estrela da capa para guardar na sua <b>Lista</b>. O que você começar a assistir fica em <b>Continuar assistindo</b>, no ponto onde parou.</li>
-      <li>Na aba <b>Filmes</b>, navegue por Séries, Filmes, Animes, Novelas, Dramas e Infantil, veja capas e abra o trailer ou a busca no streaming oficial.</li><li>Ao tocar em uma capa, abre o detalhe com tocador no topo, Gostar, Download, Feedback, Compartilhar, Legendado ou Dublado, temporada, episódios e Você vai gostar. O botão de tela cheia gira o vídeo.</li><li>O catálogo se atualiza sozinho: vídeo novo nos canais oficiais entra aqui automaticamente.</li>
+      <li>Na aba <b>Filmes</b>, navegue por Séries, Filmes, Animes, Novelas, Dramas e Infantil, veja capas e abra o trailer ou a busca no streaming oficial.</li><li>Ao tocar em uma capa, abre o detalhe com tocador no topo, Gostar, Download, Feedback, Compartilhar, Legendado ou Dublado, temporada, episódios e Você vai gostar. O botão de tela cheia gira o vídeo.</li><li>Para assistir na televisão, toque em <b>Espelhar TV</b> no vídeo ou no Perfil. Você pode transmitir pelo navegador quando o aparelho permitir, usar o Chromecast pelo YouTube oficial, o AirPlay no iPhone, ou abrir o link e o QR Code na Smart TV.</li><li>O catálogo se atualiza sozinho: vídeo novo nos canais oficiais entra aqui automaticamente.</li>
     </ol>
     <button class="btn gold" id="fecharTut" style="width:100%">Entendi</button>
   </div>
@@ -265,7 +326,7 @@ img{display:block}
 
 <script>
 "use strict";
-/* MK Séries v3 — catálogo somente dos canais oficiais no YouTube
+/* MK Séries v4 — espelhamento para TV + catálogo somente dos canais oficiais no YouTube
    (RSS público + tocador oficial). ReelShort @reelshortapp ·
    DramaBox @dramaboxapp + @dramaboxofficialpt (PT) ·
    DramaWave @dramawaveapp + DramaWave - Séries Emocionantes (PT) */
@@ -566,13 +627,17 @@ function renderPerfil(){
   var cache = lsGet(LS.cat, null);
   var quando = cache && cache.quando ? new Date(cache.quando).toLocaleString("pt-BR") : "—";
   perfil.innerHTML =
-    '<div class="bloco"><b>MK Séries v3</b><br>Catálogo com ' + estado.videos.length + ' vídeos dos canais oficiais ReelShort, DramaBox e DramaWave no YouTube.<br>Última atualização: ' + esc(quando) + '</div>' +
+    '<div class="bloco"><b>MK Séries v4</b><br>Catálogo com ' + estado.videos.length + ' vídeos dos canais oficiais ReelShort, DramaBox e DramaWave no YouTube.<br>Última atualização: ' + esc(quando) + '</div>' +
     '<div class="bloco"><b>Minha lista:</b> ' + Object.keys(favoritos).length + ' séries guardadas<br><b>Continuar assistindo:</b> ' + Object.keys(progresso).length + ' séries começadas</div>' +
     '<div class="bloco">Os vídeos tocam pelo tocador oficial do YouTube. Quando uma série tiver só o começo liberado no canal, o restante fica no aplicativo oficial da empresa.</div>' +
+    '<div class="bloco"><b>📺 Espelhar para TV</b><br>Transmita pelo navegador, use Chromecast pelo YouTube oficial, AirPlay no iPhone ou abra o link e o QR Code na Smart TV.<div class="tvcode"><input id="inputCodigoTV" placeholder="Código da TV (ex.: MK-...)" aria-label="Código da TV"><button class="btn claro" id="btnCodigoTV">Abrir</button></div></div>' +
+    '<button class="btn gold" id="btnTVPerfil" style="width:100%;margin-bottom:10px">📺 Espelhar para TV</button>' +
     '<button class="btn gold" id="btnAtualizar" style="width:100%;margin-bottom:10px">↻ Atualizar catálogo agora</button>' +
     '<button class="btn claro" id="btnLimpar" style="width:100%">Limpar lista e progresso</button>';
   perfil.classList.remove("oculto");
   $("btnAtualizar").addEventListener("click", function(){ carregarCatalogo(true); });
+  $("btnTVPerfil").addEventListener("click", function(){ abrirEspelharTV(); });
+  $("btnCodigoTV").addEventListener("click", function(){ abrirComCodigoTV($("inputCodigoTV").value); });
   $("btnLimpar").addEventListener("click", function(){
     if (!confirm("Limpar sua lista e o continuar assistindo deste aparelho?")) return;
     favoritos = {}; progresso = {}; lsSet(LS.fav, favoritos); lsSet(LS.prog, progresso); render();
@@ -836,7 +901,7 @@ $("btnFull").addEventListener("click",function(){
   toast("Tela cheia — gire o celular");
 });
 
-document.addEventListener("keydown", function(e){ if (e.key === "Escape"){ fecharVideo(); $("tut").classList.remove("aberto"); } });
+document.addEventListener("keydown", function(e){ if (e.key === "Escape"){ fecharEspelharTV(); fecharVideo(); $("tut").classList.remove("aberto"); } });
 
 var tutAudio = null;
 $("btnTut").addEventListener("click", function(){
@@ -888,7 +953,7 @@ function renderFilmes(){
    '<div class="sec"><h2>Recomendados para Você</h2></div><div class="fileira">'+rec.map(filmeCard).join("")+'</div>'+
    '<div class="sec"><h2>Novidades no Streaming</h2></div><div class="fileira">'+nov.map(filmeCard).join("")+'</div>'+
    '<div class="sec"><h2>Cinema</h2></div><div class="grade">'+cin.map(filmeCard).join("")+'</div>'+
-   '<div class="rodape">Capas e dados do catálogo público iTunes Search. Trailers pela busca oficial do YouTube; assistir somente nos streamings oficiais.<br><b>Desenvolvido por Claudinho Maceió</b> · MK Séries v3</div>';
+   '<div class="rodape">Capas e dados do catálogo público iTunes Search. Trailers pela busca oficial do YouTube; assistir somente nos streamings oficiais.<br><b>Desenvolvido por Claudinho Maceió</b> · MK Séries v4</div>';
   ligarFilmesNav();
   v.querySelectorAll("[data-filme]").forEach(function(b){b.addEventListener("click",function(){abrirFilme(b.getAttribute("data-filme"))})});
 }
@@ -906,6 +971,114 @@ function abrirFilme(id){
   montarDetalheFilme(x,titulo);
   $("modal").classList.add("aberto"); $("modal").scrollTop=0; document.body.style.overflow="hidden";
 }
+
+
+/* Espelhamento para TV (v4): Presentation API quando disponível,
+   Chromecast pelo YouTube oficial, AirPlay/espelhamento do aparelho
+   e link + QR Code + código para abrir direto na Smart TV. */
+function linkTV(){
+  var base = location.origin + location.pathname;
+  var q = "?tv=1";
+  if (estado.atual && det.tipo === "short" && /^[\w-]{6,}$/.test(estado.atual.id)){
+    q += "&v=" + encodeURIComponent(estado.atual.id) + "&t=" + encodeURIComponent(estado.atual.titulo || "");
+  } else if (estado.atual && estado.atual.titulo){
+    q += "&t=" + encodeURIComponent(estado.atual.titulo);
+  }
+  return base + q;
+}
+function codigoTV(){
+  if (estado.atual && det.tipo === "short" && /^[\w-]{6,}$/.test(estado.atual.id)) return "MK-" + estado.atual.id;
+  return "MK-TV";
+}
+function abrirComCodigoTV(codigo){
+  var cod = String(codigo||"").trim().toUpperCase().replace(/^MK-?/,"");
+  if (!cod || cod === "TV"){ location.href = location.pathname + "?tv=1"; return; }
+  if (/^[\w-]{6,}$/.test(cod)){ location.href = location.pathname + "?tv=1&v=" + encodeURIComponent(cod); return; }
+  toast("Código não reconhecido. Confira e tente de novo.");
+}
+var tvRequest = null;
+function prepararPresentation(){
+  var btn = $("btnPresentation");
+  if (!("PresentationRequest" in window)){
+    btn.textContent = "Transmitir pelo navegador não disponível neste aparelho";
+    btn.disabled = true; btn.style.opacity = ".55";
+    return;
+  }
+  try{
+    tvRequest = new PresentationRequest([linkTV()]);
+    if (navigator.presentation) navigator.presentation.defaultRequest = tvRequest;
+    if (tvRequest.getAvailability){
+      tvRequest.getAvailability().then(function(disp){
+        var atualizar = function(){ btn.textContent = disp.value ? "Transmitir para a TV (navegador)" : "Procurando TV na rede... (toque para tentar)"; };
+        atualizar();
+        if (disp.addEventListener) disp.addEventListener("change", atualizar);
+      }).catch(function(){});
+    }
+  }catch(e){ tvRequest = null; }
+}
+function abrirEspelharTV(){
+  var link = linkTV();
+  $("tvSub").textContent = estado.atual
+    ? "Assista \"" + estado.atual.titulo + "\" na televisão pelo caminho oficial do seu aparelho. O celular e a TV precisam estar na mesma rede Wi-Fi."
+    : "Assista na televisão pelo caminho oficial do seu aparelho. O celular e a TV precisam estar na mesma rede Wi-Fi.";
+  $("tvCodigo").textContent = codigoTV();
+  $("tvLink").textContent = link;
+  $("tvQR").src = "https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=8&data=" + encodeURIComponent(link);
+  $("tvQR").onerror = function(){ this.style.display = "none"; };
+  $("btnAbrirLinkTV").href = link;
+  $("btnChromecast").href = (estado.atual && det.tipo === "short")
+    ? "https://www.youtube.com/watch?v=" + encodeURIComponent(estado.atual.id)
+    : "https://www.youtube.com/";
+  prepararPresentation();
+  $("tvModal").classList.add("aberto");
+}
+function fecharEspelharTV(){ $("tvModal").classList.remove("aberto"); }
+$("btnTVPlayer").addEventListener("click", abrirEspelharTV);
+$("btnTVDetalhe").addEventListener("click", abrirEspelharTV);
+$("fecharTV").addEventListener("click", fecharEspelharTV);
+$("tvModal").addEventListener("click", function(ev){ if (ev.target === this) fecharEspelharTV(); });
+$("btnCopiarLinkTV").addEventListener("click", function(){
+  var link = linkTV();
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(link).then(function(){ toast("Link da TV copiado"); }, function(){ toast(link); });
+  } else toast(link);
+});
+$("btnPresentation").addEventListener("click", function(){
+  if (!tvRequest){ toast("Transmissão pelo navegador não disponível aqui. Use Chromecast, AirPlay ou o QR Code."); return; }
+  tvRequest.start().then(function(conexao){
+    toast("Transmitindo para a TV 📺");
+    if (conexao && conexao.addEventListener){
+      conexao.addEventListener("terminate", function(){ toast("Transmissão encerrada"); });
+      conexao.addEventListener("close", function(){ toast("Transmissão encerrada"); });
+    }
+    fecharEspelharTV();
+  }).catch(function(){
+    toast("Não encontrei a TV pelo navegador. Confira o Wi-Fi ou use Chromecast, AirPlay ou o QR Code.");
+  });
+});
+/* Modo TV: link/QR/código abre direto na Smart TV (?tv=1&v=ID&t=Título) */
+(function modoTV(){
+  var params = new URLSearchParams(location.search);
+  if (params.get("tv") !== "1") return;
+  document.body.classList.add("modo-tv");
+  var vid = params.get("v"), tit = params.get("t") || "Vídeo oficial";
+  if (vid && /^[\w-]{6,}$/.test(vid)){
+    estado.videos.push({ id:vid, titulo:tit, capa:"https://i.ytimg.com/vi/" + vid + "/hqdefault.jpg",
+      views:0, data:0, fonte:"reelshort", nome:"Canal oficial", pt:false, handle:"", cat:categoriaDe(tit) });
+    setTimeout(function(){ abrirVideo(vid); }, 350);
+  } else {
+    setTimeout(function(){ toast("Modo TV ativo 📺 Escolha uma capa para assistir"); }, 600);
+  }
+  /* Receptor da Presentation API: a TV recebe o link do celular */
+  try{
+    if (navigator.presentation && navigator.presentation.receiver){
+      navigator.presentation.receiver.connectionList.then(function(lista){
+        lista.connections.forEach(function(c){ c.onmessage = function(){}; });
+        lista.addEventListener("connectionavailable", function(ev){ ev.connection.onmessage = function(){}; });
+      }).catch(function(){});
+    }
+  }catch(e){}
+})();
 
 /* Trava da Central (código mk-series) */
 var SB_URL = "https://pxgseazqbdsiqinrosio.supabase.co";
