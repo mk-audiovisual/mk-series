@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>MK Séries — MK v5</title>
+<title>MK Séries — MK v6</title>
 <meta name="theme-color" content="#0b0b1e">
 <meta name="description" content="MK Séries: séries curtinhas dos canais oficiais no YouTube, com catálogo que se atualiza sozinho.">
 <link rel="manifest" href="manifest.webmanifest">
@@ -167,7 +167,7 @@ body.modo-tv .player{max-height:78vh}
 <header class="topo">
   <div class="linha1">
     <div class="logo"><b>MK</b> Séries</div>
-    <span class="selo">v5</span>
+    <span class="selo">v6</span>
     <button class="btn-tut" id="btnTut">▶ Aprenda comigo</button>
   </div>
   <div class="busca"><span>🔍</span><input id="busca" type="search" placeholder="Shorts" autocomplete="off"></div>
@@ -195,14 +195,9 @@ body.modo-tv .player{max-height:78vh}
 </div>
 
 <div class="fontes" id="fontes">
-  <button class="fonte f-reel" data-fonte="reelshort"><span class="play">▶</span>ReelShort<small>canal oficial</small></button>
-  <button class="fonte f-box" data-fonte="dramabox"><span class="play">▶</span>DramaBox<small>canal oficial</small></button>
-  <button class="fonte f-wave" data-fonte="dramawave"><span class="play">▶</span>DramaWave<small>canal oficial</small></button>
-  <button class="fonte f-sua" data-fonte="suanovela"><span class="play">▶</span>Sua Novela<small>canal oficial</small></button>
-  <button class="fonte f-net" data-fonte="netshort"><span class="play">▶</span>NetShort<small>canal oficial</small></button>
-  <button class="fonte f-max" data-fonte="shortmax"><span class="play">S</span>ShortMax<small>canal oficial</small></button>
-  <button class="fonte f-free" data-fonte="freereels"><span class="play">▶</span>FreeReels<small>canal oficial</small></button>
-  <button class="fonte f-flex" data-fonte="flextv"><span class="play">▶</span>FlexTV<small>canal oficial</small></button>
+  <button class="fonte f-box" data-fonte="dramabox"><span class="play">▶</span>DramaBox<small>em português</small></button>
+  <button class="fonte f-wave" data-fonte="dramawave"><span class="play">▶</span>DramaWave<small>em português</small></button>
+  <button class="fonte f-sua" data-fonte="suanovela"><span class="play">▶</span>Sua Novela<small>em português</small></button>
 </div>
 
 <section id="filmesView" class="oculto"></section>
@@ -215,9 +210,9 @@ body.modo-tv .player{max-height:78vh}
   <div class="catgrade oculto" id="catgrade"></div>
   <div class="perfil oculto" id="perfil"></div>
   <div class="rodape">
-    Vídeos dos <b>canais oficiais</b> ReelShort, DramaBox, DramaWave, Sua Novela, NetShort, ShortMax, FreeReels e FlexTV no YouTube, pelo tocador oficial.<br>
+    Vídeos dos <b>canais oficiais</b> no YouTube, pelo tocador oficial, só em português, com selo <b>Dublado</b> ou <b>Legendado</b>. Vídeo em inglês não entra.<br>
     Quando a série tiver só o começo liberado, o restante fica no aplicativo oficial da empresa.<br>
-    <b>Desenvolvido por Claudinho Maceió</b> · MK Séries v5
+    <b>Desenvolvido por Claudinho Maceió</b> · MK Séries v6
   </div>
 </main>
 
@@ -315,7 +310,7 @@ body.modo-tv .player{max-height:78vh}
     <ol>
       <li>Na tela inicial, toque em uma capa para assistir. O vídeo abre aqui mesmo, pelo tocador oficial do YouTube.</li>
       <li>Use a busca no topo para encontrar uma série pelo nome.</li>
-      <li>Em <b>Dublado</b>, ficam as séries em português. Em <b>Ranking</b>, as mais assistidas. Em <b>Novo</b>, as que acabaram de sair.</li>
+      <li>Só entram vídeos em português, dublados ou legendados em português, com o selo na capa. Vídeo em inglês não aparece na grade, na busca nem nas categorias. Em <b>Ranking</b>, as mais assistidas. Em <b>Novo</b>, as que acabaram de sair.</li>
       <li>Toque nos cartões das plataformas, ou na aba Plataforma, para ver só as séries de cada empresa. Toque de novo para voltar a ver todas.</li>
       <li>Toque na estrela da capa para guardar na sua <b>Lista</b>. O que você começar a assistir fica em <b>Continuar assistindo</b>, no ponto onde parou.</li>
       <li>Na aba <b>Filmes</b>, navegue por Séries, Filmes, Animes, Novelas, Dramas e Infantil, veja capas e abra o trailer ou a busca no streaming oficial.</li><li>Ao tocar em uma capa, abre o detalhe com tocador no topo, Gostar, Download, Feedback, Compartilhar, Legendado ou Dublado, temporada, episódios e Você vai gostar. O botão de tela cheia gira o vídeo.</li><li>Para assistir na televisão, toque em <b>Espelhar TV</b> no vídeo ou no Perfil. Você pode transmitir pelo navegador quando o aparelho permitir, usar o Chromecast pelo YouTube oficial, o AirPlay no iPhone, ou abrir o link e o QR Code na Smart TV.</li><li>O catálogo se atualiza sozinho: vídeo novo nos canais oficiais entra aqui automaticamente.</li>
@@ -326,21 +321,14 @@ body.modo-tv .player{max-height:78vh}
 
 <script>
 "use strict";
-/* MK Séries v5 — espelhamento para TV + catálogo somente dos canais oficiais no YouTube
-   (RSS público + tocador oficial). ReelShort @reelshortapp ·
-   DramaBox @dramaboxapp + @dramaboxofficialpt (PT) ·
+/* MK Séries v6 — só vídeos em português + espelhamento para TV + catálogo somente dos canais oficiais no YouTube
+   (RSS público + tocador oficial). Só canais em português:
+   DramaBox @dramaboxofficialpt (PT) ·
    DramaWave @dramawaveapp + DramaWave - Séries Emocionantes (PT) */
 var CANAIS = [
-  { fonte:"reelshort", nome:"ReelShort", canal:"UCTP044C5E93eiI0xFM6eVUQ", handle:"@reelshortapp", pt:false },
-  { fonte:"dramabox",  nome:"DramaBox",  canal:"UC23wOTsr0ZZrZoyU2jWk6Kw", handle:"@dramaboxapp", pt:false },
-  { fonte:"dramawave", nome:"DramaWave", canal:"UC_hRrpo7A9MpCr9D28BIZRw", handle:"@dramawaveapp", pt:false },
   { fonte:"dramabox",  nome:"DramaBox",  canal:null, seed:"7qKLN-t5q1Q", esperaNome:"DramaBox", handle:"@dramaboxofficialpt", pt:true },
   { fonte:"dramawave", nome:"DramaWave", canal:null, seed:"S-nggtnvDNQ", esperaNome:"DramaWave", handle:"@dramawave-seriesemocionant-j7c", pt:true },
-  { fonte:"suanovela", nome:"Sua Novela", canal:null, seed:"Phc4-BYClK8", esperaNome:"Sua", handle:"@SuaNovela-Gratuita", pt:true },
-  { fonte:"netshort", nome:"NetShort", canal:"UCL9SAkX2fqjOMqMiUVzQd2g", handle:"@NetShort-app", pt:false },
-  { fonte:"shortmax", nome:"ShortMax", canal:null, seed:"aWJMCfl158E", esperaNome:"ShortMax", handle:"@ShortMax-EnglishChannel", pt:true },
-  { fonte:"freereels", nome:"FreeReels", canal:null, seed:"dsZxhs-Dikg", esperaNome:"FreeReels", handle:"@freereels.global", pt:false },
-  { fonte:"flextv", nome:"FlexTV", canal:"UCdGvFACExdumHTZ-asW1v0A", handle:"@FlexTV_English", pt:false }
+  { fonte:"suanovela", nome:"Sua Novela", canal:null, seed:"Phc4-BYClK8", esperaNome:"Sua", handle:"@SuaNovela-Gratuita", pt:true }
 ];
 var PROXIES = [
   function(u){ return "https://api.codetabs.com/v1/proxy?quest=" + encodeURIComponent(u); },
@@ -367,7 +355,7 @@ function primeiraQueDer(promessas){
     });
   });
 }
-var LS = { cat:"mk-series-catalogo-v3", fav:"mk-series-favoritos-v1", prog:"mk-series-progresso-v1", canais:"mk-series-canais-pt-v1", trava:"mk-series-trava-v1", gostei:"mk-series-gostei-v1", feedback:"mk-series-feedback-v1" };
+var LS = { cat:"mk-series-catalogo-v3", fav:"mk-series-favoritos-v1", prog:"mk-series-progresso-v1", canais:"mk-series-canais-pt-v1", trava:"mk-series-trava-v1", gostei:"mk-series-gostei-v1", feedback:"mk-series-feedback-v1", trad:"mk-series-traducoes-v1" };
 function lsGet(k, padrao){ try{ var v = localStorage.getItem(k); return v ? JSON.parse(v) : padrao; }catch(e){ return padrao; } }
 function lsSet(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
 function esc(s){ return String(s||"").replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
@@ -397,7 +385,106 @@ function categoriaDe(titulo){
   return "romance";
 }
 function ehDublado(v){ return v.pt || /dublad|dubbed|portugues/.test(semAcento(v.titulo)); }
+function ehPortugues(v){ return !!v && (v.pt || /dublad|legendado|portugues/.test(semAcento(v.titulo))); }
+function videosPT(){ return estado.videos.filter(ehPortugues); }
 function ehFilme(v){ return /\bfull\b|completo|complete|movie|filme|full episode/.test(semAcento(v.titulo)); }
+/* ===== v6: tudo em português ===== */
+var traducoes = lsGet(LS.trad, {});
+var FRASES_PT = [
+  ["full episode","episódio completo"],["full episodes","episódios completos"],["complete series","série completa"],
+  ["billionaire ceo","CEO bilionário"],["billionaire husband","marido bilionário"],["billionaire","bilionário"],
+  ["millionaire","milionário"],["my husband","meu marido"],["her husband","o marido dela"],["his wife","a esposa dele"],
+  ["my wife","minha esposa"],["ex-husband","ex-marido"],["ex-wife","ex-esposa"],["ex husband","ex-marido"],["ex wife","ex-esposa"],
+  ["bestie","melhor amiga"],["fiancé","noivo"],["fiancee","noiva"],["fiance","noivo"],
+  ["unexpected bride","noiva inesperada"],["bride","noiva"],["groom","noivo"],["wedding","casamento"],["married","casada"],["marriage","casamento"],
+  ["wife","esposa"],["husband","marido"],["girlfriend","namorada"],["boyfriend","namorado"],["lover","amante"],["mistress","amante"],
+  ["cheating","traindo"],["cheated","traída"],["betrayed","traída"],["betrayal","traição"],["divorce","divórcio"],["divorced","divorciada"],
+  ["revenge","vingança"],["reborn","renascida"],["rebirth","renascimento"],["regret","arrependimento"],["regrets","se arrepende"],
+  ["pregnant","grávida"],["pregnancy","gravidez"],["baby","bebê"],["twins","gêmeos"],["daughter","filha"],["son","filho"],
+  ["mother","mãe"],["father","pai"],["sister","irmã"],["brother","irmão"],["family","família"],["stepmother","madrasta"],
+  ["mafia boss","chefão da máfia"],["mafia","máfia"],["boss","chefe"],["heiress","herdeira"],["heir","herdeiro"],
+  ["alpha king","rei alfa"],["alpha","alfa"],["wolf","lobo"],["werewolf","lobisomem"],["vampire","vampiro"],["dragon","dragão"],
+  ["king","rei"],["queen","rainha"],["prince","príncipe"],["princess","princesa"],["war","guerra"],["tribe","tribo"],["giants","gigantes"],["giant","gigante"],
+  ["island","ilha"],["exiled","exilado"],["framed","incriminado"],["beauties","belezas"],["beauty","beleza"],
+  ["sacrifice","sacrifício"],["sold the house","vendeu a casa"],["house","casa"],["begs","implora"],["return","voltar"],["returns","volta"],
+  ["hatred","ódio"],["bound by","presa pelo"],["love","amor"],["loved","amada"],["heart","coração"],["sweet","doce"],
+  ["secret","segredo"],["hidden","escondido"],["identity","identidade"],["true identity","verdadeira identidade"],
+  ["poor","pobre"],["rich","rico"],["broke","falido"],["palace","palácio"],["gardener","jardineiro"],["dated","namorei"],
+  ["after","depois de"],["years","anos"],["year","ano"],["now","agora"],["i'm","eu sou"],["im","eu sou"],["with","com"],["and","e"],
+  ["the","o"],["she","ela"],["he","ele"],["her","dela"],["his","dele"],["my","meu"],["me","mim"],["to","para"],["of","de"],["in","em"],["on","em"],["a","um"],
+  ["king with","rei com"],["cupid","cupido"],["moved into","se mudou para"],["belly","barriga"],["unexpected","inesperada"],
+  ["tyrant ceo","CEO tirano"],["domineering ceo","CEO dominador"],["ceo","CEO"],["president","presidente"],["chairman","presidente"],
+  ["contract marriage","casamento por contrato"],["contract","contrato"],["fake marriage","casamento de mentira"],["fake","falso"],
+  ["substitute bride","noiva substituta"],["substitute","substituta"],["runaway bride","noiva fugitiva"],["runaway","fugitiva"],
+  ["one night","uma noite"],["one-night","de uma noite"],["night","noite"],["stand","ficada"],
+  ["falling in love","se apaixonando"],["fall in love","se apaixonar"],["fell in love","se apaixonou"],
+  ["second chance","segunda chance"],["chance","chance"],["destiny","destino"],["fated","destinados"],
+  ["revenge of","vingança de"],["comeback","volta por cima"],["rise","ascensão"],["fall","queda"],
+  ["humiliated","humilhada"],["despised","desprezada"],["abandoned","abandonada"],["rejected","rejeitada"],
+  ["true love","amor verdadeiro"],["first love","primeiro amor"],["lost love","amor perdido"],
+  ["daddy","papai"],["mommy","mamãe"],["little","pequena"],["cute","fofa"],["adorable","adorável"],
+  ["doctor","médico"],["nurse","enfermeira"],["teacher","professora"],["student","aluna"],
+  ["bodyguard","guarda-costas"],["assistant","assistente"],["secretary","secretária"],["intern","estagiária"],
+  ["village","vila"],["countryside","interior"],["city","cidade"],["town","cidadezinha"],
+  ["magic","magia"],["magical","mágico"],["power","poder"],["powers","poderes"],["superpower","superpoder"],
+  ["time travel","viagem no tempo"],["travelled","viajou"],["traveled","viajou"],["back in time","de volta no tempo"],
+  ["ancient","antiga"],["emperor","imperador"],["empress","imperatriz"],["palace drama","drama de palácio"],
+  ["lord","senhor"],["lady","dama"],["master","mestre"],["young master","jovem mestre"],["miss","senhorita"],
+  ["episode","episódio"],["episodes","episódios"],["part","parte"],["trailer","trailer"],["official","oficial"],
+  ["dublado","dublado"],["legendado","legendado"],["português","português"]
+];
+function limparTitulo(t){
+  return String(t||"").replace(/\s*[|｜].*$/,"").replace(/#\w+/g,"").replace(/\s+/g," ").trim();
+}
+function traduzirLocal(titulo){
+  var t = " " + limparTitulo(titulo) + " ";
+  FRASES_PT.forEach(function(par){
+    var re = new RegExp("\\b" + par[0].replace(/[.*+?^${}()|[\]\\]/g,"\\$&") + "\\b", "gi");
+    t = t.replace(re, par[1]);
+  });
+  t = t.replace(/\s+/g," ").trim().replace(/\s+([,.!?…:;])/g,"$1");
+  if (t) t = t.charAt(0).toUpperCase() + t.slice(1);
+  return t || limparTitulo(titulo);
+}
+function tituloPT(v){
+  if (!v) return "";
+  var original = limparTitulo(v.titulo);
+  if (ehPortugues(v)){
+    var limpo = original.replace(/^\((dublado|legendado)\)\s*/i,"");
+    return "(" + seloIdioma(v) + ") " + limpo;
+  }
+  var trad = traducoes[v.id] || traduzirLocal(original);
+  trad = String(trad).replace(/^\(legendado\)\s*/i,"");
+  return "(Legendado) " + trad;
+}
+function seloIdioma(v){ return /legendado/.test(semAcento(v.titulo)) && !/dublad/.test(semAcento(v.titulo)) ? "Legendado" : "Dublado"; }
+var traduzindo = false;
+function traduzirCatalogo(){
+  if (traduzindo || !estado.videos.length) return;
+  var faltam = estado.videos.filter(function(v){ return !ehDublado(v) && !traducoes[v.id]; }).slice(0, 40);
+  if (!faltam.length) return;
+  traduzindo = true;
+  var i = 0, mudou = false;
+  function proximo(){
+    if (i >= faltam.length){
+      traduzindo = false;
+      if (mudou){ lsSet(LS.trad, traducoes); render(); }
+      return;
+    }
+    var v = faltam[i++];
+    var q = limparTitulo(v.titulo).slice(0, 180);
+    fetchTexto("https://api.mymemory.translated.net/get?q=" + encodeURIComponent(q) + "&langpair=en|pt-BR", 9000)
+      .then(function(txt){
+        var j = JSON.parse(txt);
+        var t = j && j.responseData && j.responseData.translatedText;
+        if (t && String(t).toUpperCase().indexOf("QUERY LENGTH") === -1 && String(t).indexOf("MYMEMORY") === -1){
+          traducoes[v.id] = String(t).trim(); mudou = true;
+        }
+      }).catch(function(){}).then(function(){ setTimeout(proximo, 120); });
+  }
+  proximo();
+}
+
 
 function fetchTexto(url, ms){
   return new Promise(function(resolve, reject){
@@ -490,7 +577,7 @@ function carregarCatalogo(forcar){
   if (estado.carregando) return;
   var cache = lsGet(LS.cat, null);
   if (cache && cache.videos && cache.videos.length && !estado.videos.length){
-    estado.videos = cache.videos;
+    estado.videos = cache.videos.filter(ehPortugues);
     render();
   }
   if (!forcar && estado.videos.length && cache && Date.now() - (cache.quando||0) < 30*60*1000) return;
@@ -505,9 +592,9 @@ function carregarCatalogo(forcar){
     estado.carregando = false;
     var mapa = {};
     /* nunca apagar o que já tinha: o novo entra por cima do cache */
-    estado.videos.forEach(function(v){ mapa[v.id] = v; });
+    estado.videos.filter(ehPortugues).forEach(function(v){ mapa[v.id] = v; });
     var novos = 0;
-    listas.forEach(function(l){ l.forEach(function(v){ novos++; if(!mapa[v.id] || v.pt) mapa[v.id] = v; }); });
+    listas.forEach(function(l){ l.forEach(function(v){ if(!ehPortugues(v)) return; novos++; if(!mapa[v.id] || v.pt) mapa[v.id] = v; }); });
     var videos = Object.keys(mapa).map(function(k){ return mapa[k]; })
       .sort(function(a,b){ return (b.data||0) - (a.data||0); }).slice(0, 220);
     if (novos > 0){
@@ -520,7 +607,7 @@ function carregarCatalogo(forcar){
         setTimeout(function(){ carregarCatalogo(true); }, 2500 * estado.tentativas);
       }
     }
-    render();
+    render(); traduzirCatalogo();
   }).catch(function(){
     estado.carregando = false;
     if (!estado.videos.length) estado.erroCatalogo = true;
@@ -529,24 +616,25 @@ function carregarCatalogo(forcar){
 }
 
 function filtrar(){
-  var lista = estado.videos.slice();
+  var lista = videosPT();
   
   if (estado.fonte) lista = lista.filter(function(v){ return v.fonte === estado.fonte; });
   if (estado.aba === "dublado") lista = lista.filter(ehDublado);
   if (estado.cat !== "popular") lista = lista.filter(function(v){ return v.cat === estado.cat; });
   if (estado.busca){
     var q = semAcento(estado.busca);
-    lista = lista.filter(function(v){ return semAcento(v.titulo).indexOf(q) !== -1 || semAcento(v.nome).indexOf(q) !== -1; });
+    lista = lista.filter(function(v){ return semAcento(tituloPT(v)).indexOf(q) !== -1 || semAcento(v.titulo).indexOf(q) !== -1 || semAcento(v.nome).indexOf(q) !== -1 || semAcento(seloIdioma(v)).indexOf(q) !== -1; });
   }
+  /* v6: canais em português primeiro, sem esconder os legendados */
   if (estado.aba === "ranking" || estado.aba === "recomendacao" || estado.cat === "popular"){
-    lista.sort(function(a,b){ return (b.views - a.views) || (b.data - a.data); });
+    lista.sort(function(a,b){ return ((ehDublado(b)?1:0)-(ehDublado(a)?1:0)) || (b.views - a.views) || (b.data - a.data); });
   } else {
-    lista.sort(function(a,b){ return b.data - a.data; });
+    lista.sort(function(a,b){ return ((ehDublado(b)?1:0)-(ehDublado(a)?1:0)) || (b.data - a.data); });
   }
   if (estado.aba === "inicio" && !estado.fonte && !estado.busca && estado.cat === "popular" && estado.tela === "shorts"){
-    var porFonte = { reelshort:[], dramabox:[], dramawave:[], suanovela:[], netshort:[], shortmax:[], freereels:[], flextv:[] };
-    lista.forEach(function(v){ (porFonte[v.fonte]||porFonte.reelshort).push(v); });
-    var mista = [], ordem = ["suanovela","dramabox","reelshort","netshort","shortmax","freereels","flextv","dramawave"], resta = true;
+    var porFonte = { dramabox:[], dramawave:[], suanovela:[] };
+    lista.forEach(function(v){ (porFonte[v.fonte]||porFonte.dramabox).push(v); });
+    var mista = [], ordem = ["suanovela","dramabox","dramawave"], resta = true;
     while (resta){
       resta = false;
       ordem.forEach(function(f){ if (porFonte[f].length){ mista.push(porFonte[f].shift()); resta = true; } });
@@ -584,11 +672,11 @@ function cardHTML(v, extra){
   var pct = (p && p.dur > 0) ? Math.min(100, Math.round(100 * (p.seg||0) / p.dur)) : 0;
   return '<button class="card" data-id="' + esc(v.id) + '">' +
     '<div class="capa"><img loading="lazy" src="' + esc(v.capa) + '" alt="">' +
-    '<span class="tag">' + esc(v.nome) + (ehDublado(v) ? " · Dublado" : "") + '</span>' +
+    '<span class="tag">' + esc(v.nome) + " · " + seloIdioma(v) + '</span>' +
     '<span class="fav' + (fav ? " on" : "") + '" data-fav="' + esc(v.id) + '">' + (fav ? "★" : "☆") + '</span>' +
     (pct > 2 ? '<span class="barra"><i style="width:' + pct + '%"></i></span>' : "") +
     '</div>' +
-    '<div class="tit">' + esc(v.titulo) + '</div>' +
+    '<div class="tit">' + esc(tituloPT(v)) + '</div>' +
     '<div class="sub">' + esc(extra || CAT_NOME[v.cat] || v.nome) + '</div>' +
   '</button>';
 }
@@ -610,7 +698,7 @@ function acharVideo(id){
   return null;
 }
 function listaContinuar(limite){
-  var cont = Object.keys(progresso).map(function(id){ return acharVideo(id); }).filter(Boolean)
+  var cont = Object.keys(progresso).map(function(id){ return acharVideo(id); }).filter(function(v){ return v && ehPortugues(v); })
     .sort(function(a,b){ return (progresso[b.id].quando||0) - (progresso[a.id].quando||0); });
   return limite ? cont.slice(0, limite) : cont;
 }
@@ -635,15 +723,15 @@ function render(){
       return;
     }
     estadoEl.classList.add("oculto");
-    var plats=[["reelshort","ReelShort"],["dramabox","DramaBox"],["dramawave","DramaWave"],["suanovela","Sua Novela"],["netshort","NetShort"],["shortmax","ShortMax"],["freereels","FreeReels"],["flextv","FlexTV"]];
-    catgrade.innerHTML=plats.map(function(x){var n=estado.videos.filter(function(v){return v.fonte===x[0]}).length;return '<button class="catbtn" data-plat="'+x[0]+'" style="background:linear-gradient(120deg,#6c5ce7,#e84393)">'+x[1]+'<br><small>'+n+' vídeos recentes</small></button>'}).join("");
+    var plats=[["dramabox","DramaBox"],["dramawave","DramaWave"],["suanovela","Sua Novela"]];
+    catgrade.innerHTML=plats.map(function(x){var n=videosPT().filter(function(v){return v.fonte===x[0]}).length;return '<button class="catbtn" data-plat="'+x[0]+'" style="background:linear-gradient(120deg,#6c5ce7,#e84393)">'+x[1]+'<br><small>'+n+' vídeos recentes</small></button>'}).join("");
     catgrade.classList.remove("oculto");
     catgrade.querySelectorAll("[data-plat]").forEach(function(b){b.addEventListener("click",function(){estado.fonte=b.getAttribute("data-plat");document.querySelectorAll("#fontes .fonte").forEach(function(x){x.classList.toggle("sel",x.getAttribute("data-fonte")===estado.fonte)});escolherAba("inicio")})});
     return;
   }
   if (estado.tela === "lista"){
     var cont = listaContinuar(0);
-    var favs = Object.keys(favoritos).map(function(id){ return acharVideo(id); }).filter(Boolean)
+    var favs = Object.keys(favoritos).map(function(id){ return acharVideo(id); }).filter(function(v){ return v && ehPortugues(v); })
       .sort(function(a,b){ return (favoritos[b.id].quando||0) - (favoritos[a.id].quando||0); });
     $("tituloSecao").textContent = "Minha lista";
     if (cont.length){
@@ -670,7 +758,7 @@ function render(){
     estadoEl.classList.add("oculto");
     var cores = { romance:"linear-gradient(120deg,#e84393,#fd79a8)", vinganca:"linear-gradient(120deg,#d63031,#e17055)", traicao:"linear-gradient(120deg,#6c5ce7,#a29bfe)", mafia:"linear-gradient(120deg,#2d3436,#636e72)", ceo:"linear-gradient(120deg,#b8860b,#f5c542)", guerra:"linear-gradient(120deg,#0984e3,#00cec9)", familia:"linear-gradient(120deg,#00b894,#55efc4)" };
     catgrade.innerHTML = Object.keys(cores).map(function(c){
-      var n = estado.videos.filter(function(v){ return v.cat === c; }).length;
+      var n = videosPT().filter(function(v){ return v.cat === c; }).length;
       return '<button class="catbtn" data-catbtn="' + c + '" style="background:' + cores[c] + '">' + CAT_NOME[c] + '<br><small style="font-size:13px;font-weight:700">' + (n ? n + ' séries' : 'chegando já já') + '</small></button>';
     }).join("");
     catgrade.classList.remove("oculto");
@@ -694,7 +782,7 @@ function render(){
     }
   }
   if (!lista.length && estado.videos.length && !estado.busca && (estado.fonte || estado.cat !== "popular" || estado.aba === "dublado")){
-    /* filtro combinado zerou (ex.: Vingança + ReelShort): mostra o mais perto, sem tela vazia */
+    /* filtro combinado zerou (ex.: Vingança + DramaBox): mostra o mais perto, sem tela vazia */
     var fonteAntes = estado.fonte, catAntes = estado.cat, abaAntes = estado.aba;
     estado.fonte = null; lista = filtrar();
     if (!lista.length){ estado.cat = "popular"; lista = filtrar(); }
@@ -719,9 +807,9 @@ function renderPerfil(){
   var cache = lsGet(LS.cat, null);
   var quando = cache && cache.quando ? new Date(cache.quando).toLocaleString("pt-BR") : "—";
   perfil.innerHTML =
-    '<div class="bloco"><b>MK Séries v5</b><br>Catálogo com ' + estado.videos.length + ' vídeos dos canais oficiais ReelShort, DramaBox e DramaWave no YouTube.<br>Última atualização: ' + esc(quando) + '</div>' +
+    '<div class="bloco"><b>MK Séries v6</b><br>Catálogo com ' + estado.videos.length + ' vídeos só em português (dublado ou legendado em português). Vídeo em inglês não entra.<br>Última atualização: ' + esc(quando) + '</div>' +
     '<div class="bloco"><b>Minha lista:</b> ' + Object.keys(favoritos).length + ' séries guardadas<br><b>Continuar assistindo:</b> ' + Object.keys(progresso).length + ' séries começadas</div>' +
-    '<div class="bloco">Os vídeos tocam pelo tocador oficial do YouTube. Quando uma série tiver só o começo liberado no canal, o restante fica no aplicativo oficial da empresa.</div>' +
+    '<div class="bloco">Os vídeos tocam pelo tocador oficial do YouTube, com legenda em português nos legendados. Quando uma série tiver só o começo liberado no canal, o restante fica no aplicativo oficial da empresa.</div>' +
     '<div class="bloco"><b>📺 Espelhar para TV</b><br>Transmita pelo navegador, use Chromecast pelo YouTube oficial, AirPlay no iPhone ou abra o link e o QR Code na Smart TV.<div class="tvcode"><input id="inputCodigoTV" placeholder="Código da TV (ex.: MK-...)" aria-label="Código da TV"><button class="btn claro" id="btnCodigoTV">Abrir</button></div></div>' +
     '<button class="btn gold" id="btnTVPerfil" style="width:100%;margin-bottom:10px">📺 Espelhar para TV</button>' +
     '<button class="btn gold" id="btnAtualizar" style="width:100%;margin-bottom:10px">↻ Atualizar catálogo agora</button>' +
@@ -769,7 +857,7 @@ function epsFilmeHTML(total){
   return h;
 }
 function relacionadosShort(v){
-  var lista=estado.videos.filter(function(x){return x.id!==v.id&&(x.fonte===v.fonte||x.cat===v.cat)});
+  var lista=videosPT().filter(function(x){return x.id!==v.id&&(x.fonte===v.fonte||x.cat===v.cat)});
   lista.sort(function(a,b){return ((b.fonte===v.fonte)-(a.fonte===v.fonte))||(b.views-a.views)||(b.data-a.data)});
   return lista.slice(0,12);
 }
@@ -777,7 +865,7 @@ function montarDetalheShort(v){
   det.tipo="short"; det.filme=null; det.temporada=1;
   det.linguagem=ehDublado(v)?"dublado":"legendado"; pintarLang();
   var ano=v.data?new Date(v.data).getFullYear():"";
-  $("detMeta").textContent="Temporada 1"+(ano?" · "+ano:"")+" · "+(CAT_NOME[v.cat]||"Romance Doce")+" · "+v.nome;
+  $("detMeta").textContent="Temporada 1"+(ano?" · "+ano:"")+" · "+(CAT_NOME[v.cat]||"Romance Doce")+" · "+v.nome+" · "+seloIdioma(v);
   $("selTemporada").innerHTML=temporadasHTML(1,1);
   var eps, idxAtual=0;
   if(det.manterEps&&det.episodios&&det.episodios.some(function(x){return x.id===v.id})){
@@ -788,7 +876,7 @@ function montarDetalheShort(v){
   det.manterEps=false;
   det.episodios=eps; det.episodio=idxAtual+1;
   $("detUpd").textContent="Atualizado até "+eps.length+" ›";
-  $("eps").innerHTML=eps.map(function(x,i){return '<button class="ep'+(i===idxAtual?" ativo":"")+'" data-epvideo="'+esc(x.id)+'" title="'+esc(x.titulo)+'">'+(i+1)+'<small>oficial</small>'+(i===idxAtual?'<span class="dot"></span>':"")+'</button>'}).join("");
+  $("eps").innerHTML=eps.map(function(x,i){return '<button class="ep'+(i===idxAtual?" ativo":"")+'" data-epvideo="'+esc(x.id)+'" title="'+esc(tituloPT(x))+'">'+(i+1)+'<small>oficial</small>'+(i===idxAtual?'<span class="dot"></span>':"")+'</button>'}).join("");
   $("eps").querySelectorAll("[data-epvideo]").forEach(function(b){b.addEventListener("click",function(){det.manterEps=true;abrirVideo(b.getAttribute("data-epvideo"));$("modal").scrollTop=0})});
   $("detNota").textContent="Episódios são vídeos oficiais do canal "+v.nome+" no YouTube. Toque em um número para assistir aqui pelo tocador oficial.";
   $("btnDownload").href="https://www.youtube.com/watch?v="+encodeURIComponent(v.id);
@@ -799,7 +887,7 @@ function montarDetalheShort(v){
 }
 function buscaTrailerFilme(titulo){
   var q=titulo+" temporada "+det.temporada+" episódio "+det.episodio+" trailer oficial "+det.linguagem;
-  $("player").innerHTML='<iframe src="https://www.youtube-nocookie.com/embed?listType=search&list='+encodeURIComponent(q)+'" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Trailer oficial"></iframe>';
+  $("player").innerHTML='<iframe src="https://www.youtube-nocookie.com/embed?listType=search&hl=pt-BR&cc_load_policy=1&cc_lang_pref=pt&list='+encodeURIComponent(q)+'" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Trailer oficial"></iframe>';
   $("btnYoutube").href="https://www.youtube.com/results?search_query="+encodeURIComponent(q);
   $("btnDownload").href=STREAMS[0][2]+encodeURIComponent(titulo);
 }
@@ -832,11 +920,13 @@ function ligarEpsFilme(titulo){
 }
 
 function abrirVideo(id){
-  var v = acharVideo(id); if (!v) return;
+  var v = acharVideo(id); if (!v || !ehPortugues(v)){ toast("Este vídeo não está em português e saiu do catálogo"); return; }
   estado.atual = v;
-  $("modalTit").textContent = v.titulo;
-  $("modalInfo").innerHTML = "<b style='color:#fff'>" + esc(v.nome) + "</b> · canal oficial " + esc(v.handle||"") + " no YouTube" +
-    (ehDublado(v) ? " · Dublado" : "") + "<br>Se a série tiver só o começo liberado aqui, o restante está no aplicativo oficial da " + esc(v.nome) + ".";
+  $("modalTit").textContent = tituloPT(v);
+  $("modalInfo").innerHTML = "<b style='color:#fff'>" + esc(v.nome) + "</b> · canal oficial " + esc(v.handle||"") + " no YouTube · <b style='color:#fff'>" + seloIdioma(v) + "</b>" +
+    (ehDublado(v) ? "" : "<br>Legendado em português, com a legenda ligada no tocador (botão CC, se precisar ajustar).") +
+    "<br><small style='opacity:.75'>Título original: " + esc(limparTitulo(v.titulo)) + "</small>" +
+    "<br>Se a série tiver só o começo liberado aqui, o restante está no aplicativo oficial da " + esc(v.nome) + ".";
   $("btnYoutube").href = "https://www.youtube.com/watch?v=" + encodeURIComponent(id);
   $("btnCanal").href = "https://www.youtube.com/" + encodeURIComponent(v.handle || "");
   $("btnYoutube").textContent="Abrir no YouTube"; $("btnCanal").textContent="Canal oficial";
@@ -852,12 +942,12 @@ function abrirVideo(id){
     ytPlayer = new YT.Player("ytAlvo", {
       host:"https://www.youtube-nocookie.com",
       videoId:id,
-      playerVars:{ autoplay:1, rel:0, playsinline:1, start:inicio },
+      playerVars:{ autoplay:1, rel:0, playsinline:1, start:inicio, hl:"pt-BR", cc_load_policy:1, cc_lang_pref:"pt" },
       events:{ onStateChange:function(ev){ if (ev.data === 1) comecarSalvar(); } }
     });
   } else {
     $("player").innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) +
-      '?autoplay=1&rel=0&playsinline=1' + (inicio ? "&start=" + inicio : "") +
+      '?autoplay=1&rel=0&playsinline=1&hl=pt-BR&cc_load_policy=1&cc_lang_pref=pt' + (inicio ? "&start=" + inicio : "") +
       '" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Vídeo oficial"></iframe>';
     salvarProgresso(id, Math.max(inicio, 1), 0);
   }
@@ -940,12 +1030,12 @@ $("btnLista").addEventListener("click", function(){ if (estado.atual) alternarFa
 $("btnGostar").addEventListener("click",function(){
   if(!estado.atual)return;
   if(gostei[estado.atual.id]){delete gostei[estado.atual.id];toast("Removido dos que você gostou")}
-  else{gostei[estado.atual.id]={titulo:estado.atual.titulo,quando:Date.now()};toast("Você gostou ♥")}
+  else{gostei[estado.atual.id]={titulo:(det.tipo==="short"?tituloPT(estado.atual):estado.atual.titulo),quando:Date.now()};toast("Você gostou ♥")}
   lsSet(LS.gostei,gostei); atualizarGostar();
 });
 $("btnFeedback").addEventListener("click",function(){
   if(!estado.atual)return;
-  var txt=prompt("Seu feedback sobre \""+estado.atual.titulo+"\":","");
+  var txt=prompt("Seu feedback sobre \""+(det.tipo==="short"?tituloPT(estado.atual):estado.atual.titulo)+"\":","");
   if(txt===null)return;
   var fb=lsGet(LS.feedback,[]); fb.push({id:estado.atual.id,titulo:estado.atual.titulo,texto:txt,quando:Date.now()});
   lsSet(LS.feedback,fb); toast("Feedback guardado neste aparelho. Obrigado!");
@@ -953,7 +1043,7 @@ $("btnFeedback").addEventListener("click",function(){
 $("btnCompartilhar").addEventListener("click",function(){
   if(!estado.atual)return;
   var url=det.tipo==="short"?"https://www.youtube.com/watch?v="+estado.atual.id:location.href;
-  var dados={title:estado.atual.titulo,text:"Assista no MK Séries: "+estado.atual.titulo,url:url};
+  var titComp=(det.tipo==="short"?tituloPT(estado.atual):estado.atual.titulo); var dados={title:titComp,text:"Assista no MK Séries: "+titComp,url:url};
   if(navigator.share){navigator.share(dados).catch(function(){})}
   else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(function(){toast("Link copiado para compartilhar")},function(){toast(url)})}
   else toast(url);
@@ -965,11 +1055,11 @@ function escolherLinguagem(lang){
   else{
     if(lang==="dublado"&&!ehDublado(estado.atual)){
       var q=estado.atual.titulo+" dublado "+estado.atual.nome;
-      $("player").innerHTML='<iframe src="https://www.youtube-nocookie.com/embed?listType=search&list='+encodeURIComponent(q)+'" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Busca oficial dublada"></iframe>';
+      $("player").innerHTML='<iframe src="https://www.youtube-nocookie.com/embed?listType=search&hl=pt-BR&cc_load_policy=1&cc_lang_pref=pt&list='+encodeURIComponent(q)+'" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Busca oficial dublada"></iframe>';
       toast("Procurando versão dublada no canal oficial");
     } else if(lang==="legendado"&&ehDublado(estado.atual)){
       toast("Este vídeo já é a versão dublada oficial");
-    } else toast(lang==="dublado"?"Dublado":"Legendado");
+    } else toast(lang==="dublado"?"Dublado":"Legendado — legenda automática em português (CC)");
   }
 }
 $("langLeg").addEventListener("click",function(){escolherLinguagem("legendado")});
@@ -1045,7 +1135,7 @@ function renderFilmes(){
    '<div class="sec"><h2>Recomendados para Você</h2></div><div class="fileira">'+rec.map(filmeCard).join("")+'</div>'+
    '<div class="sec"><h2>Novidades no Streaming</h2></div><div class="fileira">'+nov.map(filmeCard).join("")+'</div>'+
    '<div class="sec"><h2>Cinema</h2></div><div class="grade">'+cin.map(filmeCard).join("")+'</div>'+
-   '<div class="rodape">Capas e dados do catálogo público iTunes Search. Trailers pela busca oficial do YouTube; assistir somente nos streamings oficiais.<br><b>Desenvolvido por Claudinho Maceió</b> · MK Séries v5</div>';
+   '<div class="rodape">Capas e dados do catálogo público iTunes Search. Trailers pela busca oficial do YouTube; assistir somente nos streamings oficiais.<br><b>Desenvolvido por Claudinho Maceió</b> · MK Séries v6</div>';
   ligarFilmesNav();
   v.querySelectorAll("[data-filme]").forEach(function(b){b.addEventListener("click",function(){abrirFilme(b.getAttribute("data-filme"))})});
 }
@@ -1055,7 +1145,7 @@ function abrirFilme(id){
   var titulo=filmeTitulo(x);
   estado.atual={id:id,titulo:titulo,capa:filmeCapa(x),fonte:"filmes",nome:"Filmes",pt:true,handle:""};
   $("modalTit").textContent=titulo; atualizarModalFav();
-  $("player").innerHTML='<iframe src="https://www.youtube-nocookie.com/embed?listType=search&list='+encodeURIComponent(titulo+" trailer oficial")+'" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Trailer oficial"></iframe>';
+  $("player").innerHTML='<iframe src="https://www.youtube-nocookie.com/embed?listType=search&hl=pt-BR&cc_load_policy=1&cc_lang_pref=pt&list='+encodeURIComponent(titulo+" trailer oficial")+'" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Trailer oficial"></iframe>';
   $("btnYoutube").href="https://www.youtube.com/results?search_query="+encodeURIComponent(titulo+" trailer oficial");
   $("btnYoutube").textContent="Trailer no YouTube";
   $("btnCanal").href=STREAMS[0][2]+encodeURIComponent(titulo); $("btnCanal").textContent="Assistir no streaming oficial";
