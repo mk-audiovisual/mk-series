@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>MK Séries — MK v6</title>
+<title>MK Séries — MK v7</title>
 <meta name="theme-color" content="#0b0b1e">
 <meta name="description" content="MK Séries: séries curtinhas dos canais oficiais no YouTube, com catálogo que se atualiza sozinho.">
 <link rel="manifest" href="manifest.webmanifest">
@@ -167,7 +167,7 @@ body.modo-tv .player{max-height:78vh}
 <header class="topo">
   <div class="linha1">
     <div class="logo"><b>MK</b> Séries</div>
-    <span class="selo">v6</span>
+    <span class="selo">v7</span>
     <button class="btn-tut" id="btnTut">▶ Aprenda comigo</button>
   </div>
   <div class="busca"><span>🔍</span><input id="busca" type="search" placeholder="Shorts" autocomplete="off"></div>
@@ -212,7 +212,7 @@ body.modo-tv .player{max-height:78vh}
   <div class="rodape">
     Vídeos dos <b>canais oficiais</b> no YouTube, pelo tocador oficial, só em português, com selo <b>Dublado</b> ou <b>Legendado</b>. Vídeo em inglês não entra.<br>
     Quando a série tiver só o começo liberado, o restante fica no aplicativo oficial da empresa.<br>
-    <b>Desenvolvido por Claudinho Maceió</b> · MK Séries v6
+    <b>Desenvolvido por Claudinho Maceió</b> · MK Séries v7
   </div>
 </main>
 
@@ -321,22 +321,18 @@ body.modo-tv .player{max-height:78vh}
 
 <script>
 "use strict";
-/* MK Séries v6 — só vídeos em português + espelhamento para TV + catálogo somente dos canais oficiais no YouTube
+/* MK Séries v7 — só vídeos em português + espelhamento para TV + catálogo somente dos canais oficiais no YouTube
    (RSS público + tocador oficial). Só canais em português:
    DramaBox @dramaboxofficialpt (PT) ·
    DramaWave @dramawaveapp + DramaWave - Séries Emocionantes (PT) */
 var CANAIS = [
-  { fonte:"dramabox",  nome:"DramaBox",  canal:null, seed:"7qKLN-t5q1Q", esperaNome:"DramaBox", handle:"@dramaboxofficialpt", pt:true },
-  { fonte:"dramawave", nome:"DramaWave", canal:null, seed:"S-nggtnvDNQ", esperaNome:"DramaWave", handle:"@dramawave-seriesemocionant-j7c", pt:true },
-  { fonte:"suanovela", nome:"Sua Novela", canal:null, seed:"Phc4-BYClK8", esperaNome:"Sua", handle:"@SuaNovela-Gratuita", pt:true }
+  { fonte:"dramabox",  nome:"DramaBox",  canal:"UCP4UAj7IK-eyDnyh5C7UO-A", seed:"AqPwyNoX_00", esperaNome:"DramaBox", handle:"@dramaboxofficialpt", pt:true },
+  { fonte:"dramawave", nome:"DramaWave", canal:"UCwHGTiybzGg_Yfjd3rZX2lw", seed:"DU0Z5SqyNTI", esperaNome:"DramaWave", handle:"@dramawave-seriesemocionant-j7c", pt:true },
+  { fonte:"suanovela", nome:"Sua Novela", canal:"UCYyFp-g1PpwtC_M7IHgQlaA", seed:"IcMXWXTuyWA", esperaNome:"SuaNovela", handle:"@SuaNovela-Gratuita", pt:true }
 ];
 var PROXIES = [
-  function(u){ return "https://api.codetabs.com/v1/proxy?quest=" + encodeURIComponent(u); },
-  function(u){ return "https://api.allorigins.win/raw?url=" + encodeURIComponent(u); },
-  function(u){ return "https://corsproxy.io/?url=" + encodeURIComponent(u); },
   function(u){ return "https://api.allorigins.win/get?url=" + encodeURIComponent(u); },
-  function(u){ return "https://cors.eu.org/" + u; },
-  function(u){ return "https://test.cors.workers.dev/?" + u; }
+  function(u){ return "https://api.allorigins.win/raw?url=" + encodeURIComponent(u); }
 ];
 function desembrulhar(txt){
   /* allorigins /get devolve JSON com o conteúdo em "contents" */
@@ -384,6 +380,12 @@ function categoriaDe(titulo){
   }
   return "romance";
 }
+/* Semente verificada em 17/12/2026 direto do RSS oficial dos 3 canais PT (12 de cada):
+   a grade nunca abre vazia, mesmo se todos os proxies cairem. O RSS atualiza por cima. */
+var SEMENTE_PT = [{"id": "AqPwyNoX_00", "titulo": "Faltam só 7 pérolas para ela virar espuma do mar! 💔 E o Rei nem se importa! 😱|Dramabox", "capa": "https://i2.ytimg.com/vi/AqPwyNoX_00/hqdefault.jpg", "views": 410, "data": 1797516937000, "fonte": "dramabox", "nome": "DramaBox", "pt": true, "handle": "@dramaboxofficialpt"}, {"id": "qFbjQhK3au8", "titulo": "Abandonada grávida💔 Descobriu ser herdeira de um IMPÉRIO! 😱|Dramabox", "capa": "https://i2.ytimg.com/vi/qFbjQhK3au8/hqdefault.jpg", "views": 670, "data": 1797430520000, "fonte": "dramabox", "nome": "DramaBox", "pt": true, "handle": "@dramaboxofficialpt"}, {"id": "zR1Xh2z5Lqo", "titulo": "Trocada pelo ex💔 Casou no dia seguinte e chocou TODOS! 😱|Dramabox", "capa": "https://i3.ytimg.com/vi/zR1Xh2z5Lqo/hqdefault.jpg", "views": 1154, "data": 1797344128000, "fonte": "dramabox", "nome": "DramaBox", "pt": true, "handle": "@dramaboxofficialpt"}, {"id": "2zQvfaEcfTE", "titulo": "Humilhado pela ex e pelos ricos... até revelar no banquete que é o presidente da Ápice! 😱|Dramabox", "capa": "https://i3.ytimg.com/vi/2zQvfaEcfTE/hqdefault.jpg", "views": 1766, "data": 1797084933000, "fonte": "dramabox", "nome": "DramaBox", "pt": true, "handle": "@dramaboxofficialpt"}, {"id": "wlh8qCTA_Jk", "titulo": "\"10 MILHÕES pra sumir!\" 😱 O chefe da máfia a descarta... sem saber que ela está GRÁVIDA! 💔|Dramabox", "capa": "https://i4.ytimg.com/vi/wlh8qCTA_Jk/hqdefault.jpg", "views": 1660, "data": 1797016516000, "fonte": "dramabox", "nome": "DramaBox", "pt": true, "handle": "@dramaboxofficialpt"}, {"id": "mKMsIiYIyR0", "titulo": "\"ERA PEGADINHA?!\" 😱 Ele a empurra da escada no casamento... sem saber do BEBÊ! 💔|Dramabox", "capa": "https://i2.ytimg.com/vi/mKMsIiYIyR0/hqdefault.jpg", "views": 1197, "data": 1796998531000, "fonte": "dramabox", "nome": "DramaBox", "pt": true, "handle": "@dramaboxofficialpt"}, {"id": "Z4BHmmmnneQ", "titulo": "\"ELA É SÓ UMA VICIADA!\" 😂 A família entra em choque ao descobrir que ela é a maior HACKER!💻|Dramabox", "capa": "https://i3.ytimg.com/vi/Z4BHmmmnneQ/hqdefault.jpg", "views": 2388, "data": 1796912102000, "fonte": "dramabox", "nome": "DramaBox", "pt": true, "handle": "@dramaboxofficialpt"}, {"id": "kdbsLCicrEU", "titulo": "Ele voltou como diretor de hospital... e achou a ex doente vivendo debaixo de uma ponte! 😭|Dramabox", "capa": "https://i4.ytimg.com/vi/kdbsLCicrEU/hqdefault.jpg", "views": 1522, "data": 1796757329000, "fonte": "dramabox", "nome": "DramaBox", "pt": true, "handle": "@dramaboxofficialpt"}, {"id": "7JZBxhuMcJQ", "titulo": "Ele a largou após 7 anos... e no banquete descobriu que ela casou com o CHEFE dele! 😱|Dramabox", "capa": "https://i4.ytimg.com/vi/7JZBxhuMcJQ/hqdefault.jpg", "views": 1410, "data": 1796739332000, "fonte": "dramabox", "nome": "DramaBox", "pt": true, "handle": "@dramaboxofficialpt"}, {"id": "ZY3ivLSNHrg", "titulo": "Abandonada para morrer pela melhor amiga, ela volta 3 anos no passado! 🔥|DramaBox", "capa": "https://i3.ytimg.com/vi/ZY3ivLSNHrg/hqdefault.jpg", "views": 2023, "data": 1796480101000, "fonte": "dramabox", "nome": "DramaBox", "pt": true, "handle": "@dramaboxofficialpt"}, {"id": "7FDri8DfQCc", "titulo": "Chamaram ele de idiota… até o Arquimago Supremo despertar! ⚡|Dramabox", "capa": "https://i4.ytimg.com/vi/7FDri8DfQCc/hqdefault.jpg", "views": 1373, "data": 1796393738000, "fonte": "dramabox", "nome": "DramaBox", "pt": true, "handle": "@dramaboxofficialpt"}, {"id": "Jf7HkM3n4sw", "titulo": "O bilionário escondeu quem era… mas ela não perdoa mentiras! 😱|DramaBox", "capa": "https://i3.ytimg.com/vi/Jf7HkM3n4sw/hqdefault.jpg", "views": 1165, "data": 1796325332000, "fonte": "dramabox", "nome": "DramaBox", "pt": true, "handle": "@dramaboxofficialpt"}, {"id": "DU0Z5SqyNTI", "titulo": "📺👑 Após 18 Anos, Nora Volta como Rainha Lobo — Raven Vai Implorar e se Arrepender!", "capa": "https://i1.ytimg.com/vi/DU0Z5SqyNTI/hqdefault.jpg", "views": 22, "data": 1797523238000, "fonte": "dramawave", "nome": "DramaWave", "pt": true, "handle": "@dramawave-seriesemocionant-j7c"}, {"id": "eFA9axciHcY", "titulo": "📺💔 15 anos depois, a CEO humilha o faxineiro… mas descobre que ele sacrificou tudo pela filha!", "capa": "https://i2.ytimg.com/vi/eFA9axciHcY/hqdefault.jpg", "views": 20, "data": 1797523235000, "fonte": "dramawave", "nome": "DramaWave", "pt": true, "handle": "@dramawave-seriesemocionant-j7c"}, {"id": "ne8RPe8Nvj4", "titulo": "📺🐺 Por 10 Anos, o Rei Lobo Foi Expulso—Agora a Imperatriz Implora, Tarde Demais!", "capa": "https://i3.ytimg.com/vi/ne8RPe8Nvj4/hqdefault.jpg", "views": 14, "data": 1797523227000, "fonte": "dramawave", "nome": "DramaWave", "pt": true, "handle": "@dramawave-seriesemocionant-j7c"}, {"id": "nakQT8LLL74", "titulo": "📺💔 Por 5 Anos, Casei com o Deus da Morte… Ele Partiu, e Eu Descobri Quem Salvava Minha Vida!", "capa": "https://i3.ytimg.com/vi/nakQT8LLL74/hqdefault.jpg", "views": 56, "data": 1797523225000, "fonte": "dramawave", "nome": "DramaWave", "pt": true, "handle": "@dramawave-seriesemocionant-j7c"}, {"id": "kqZ6vXflbE0", "titulo": "📺🐺 3 Alfas Selvagens a Marcaram—Nora Enlouquece, Mas Só Pode Escolher 1!", "capa": "https://i4.ytimg.com/vi/kqZ6vXflbE0/hqdefault.jpg", "views": 49, "data": 1797523223000, "fonte": "dramawave", "nome": "DramaWave", "pt": true, "handle": "@dramawave-seriesemocionant-j7c"}, {"id": "KwdRr5WrY00", "titulo": "📺🔥 Após 3 Anos, Mia Se Une ao Rival e Faz Rex Implorar — Mas Ele Cobra um Preço!", "capa": "https://i4.ytimg.com/vi/KwdRr5WrY00/hqdefault.jpg", "views": 16, "data": 1797523206000, "fonte": "dramawave", "nome": "DramaWave", "pt": true, "handle": "@dramawave-seriesemocionant-j7c"}, {"id": "zVLJDC1t3tk", "titulo": "📺🐶 Desesperada e Acusada, Ela Adotou um Cachorro… 7 Dias Depois, Descobriu que Era o Rei!", "capa": "https://i3.ytimg.com/vi/zVLJDC1t3tk/hqdefault.jpg", "views": 32, "data": 1797523203000, "fonte": "dramawave", "nome": "DramaWave", "pt": true, "handle": "@dramawave-seriesemocionant-j7c"}, {"id": "lHD9CkGoyk0", "titulo": "📺😱 7 parentes entram no jogo da avó morta… e descobrem o segredo!", "capa": "https://i1.ytimg.com/vi/lHD9CkGoyk0/hqdefault.jpg", "views": 78, "data": 1797480036000, "fonte": "dramawave", "nome": "DramaWave", "pt": true, "handle": "@dramawave-seriesemocionant-j7c"}, {"id": "yaK1WPTiE1g", "titulo": "📺🚣‍♀️ Em 7 dias, Riley surta: o capitão é seu meio-irmão—e os dois irmãos se declaram!", "capa": "https://i2.ytimg.com/vi/yaK1WPTiE1g/hqdefault.jpg", "views": 72, "data": 1797480010000, "fonte": "dramawave", "nome": "DramaWave", "pt": true, "handle": "@dramawave-seriesemocionant-j7c"}, {"id": "48P5wn2rLtU", "titulo": "📺⚡ Após 300 Anos, o Fraco Classe F Invoca Zeus e Faz Kyle Implorar!", "capa": "https://i1.ytimg.com/vi/48P5wn2rLtU/hqdefault.jpg", "views": 254, "data": 1797461223000, "fonte": "dramawave", "nome": "DramaWave", "pt": true, "handle": "@dramawave-seriesemocionant-j7c"}, {"id": "3kKm8aY1aUU", "titulo": "📺🎄 Após 7 Anos, Ele Descobre: Holly Nunca O Abandonou — E Virou Seu Comandante", "capa": "https://i4.ytimg.com/vi/3kKm8aY1aUU/hqdefault.jpg", "views": 141, "data": 1797460896000, "fonte": "dramawave", "nome": "DramaWave", "pt": true, "handle": "@dramawave-seriesemocionant-j7c"}, {"id": "-q2VNJVv6Hw", "titulo": "📺⚡ Por 300 Anos, Zeus Foi Intocável—O “Fraco” Classe F Despertou SSS e Fez Kyle Surta!", "capa": "https://i2.ytimg.com/vi/-q2VNJVv6Hw/hqdefault.jpg", "views": 138, "data": 1797460625000, "fonte": "dramawave", "nome": "DramaWave", "pt": true, "handle": "@dramawave-seriesemocionant-j7c"}, {"id": "IcMXWXTuyWA", "titulo": "「COMPLETA」Traída pelo noivo e pela irmã, renasci… e escolhi quem sempre me amou! 😱 #ai #minidrama", "capa": "https://i2.ytimg.com/vi/IcMXWXTuyWA/hqdefault.jpg", "views": 778, "data": 1797429636000, "fonte": "suanovela", "nome": "Sua Novela", "pt": true, "handle": "@SuaNovela-Gratuita"}, {"id": "HXFKHu5Mtcg", "titulo": "Traída pelo noivo e pela irmã, renasci… e escolhi quem sempre me amou! 😱 #ai #minidrama", "capa": "https://i1.ytimg.com/vi/HXFKHu5Mtcg/hqdefault.jpg", "views": 428, "data": 1797429633000, "fonte": "suanovela", "nome": "Sua Novela", "pt": true, "handle": "@SuaNovela-Gratuita"}, {"id": "pa4vj3DysdE", "titulo": "Cinco anos após a traição dele, reencontro meu ex… entre amor e ódio! 💔", "capa": "https://i1.ytimg.com/vi/pa4vj3DysdE/hqdefault.jpg", "views": 2442, "data": 1797341412000, "fonte": "suanovela", "nome": "Sua Novela", "pt": true, "handle": "@SuaNovela-Gratuita"}, {"id": "ht9eyijSfTo", "titulo": "「COMPLETA」Cinco anos após a traição dele, reencontro meu ex… entre amor e ódio! 💔", "capa": "https://i1.ytimg.com/vi/ht9eyijSfTo/hqdefault.jpg", "views": 1753, "data": 1797339619000, "fonte": "suanovela", "nome": "Sua Novela", "pt": true, "handle": "@SuaNovela-Gratuita"}, {"id": "qJg2NJVJYIU", "titulo": "Era um casamento por contrato em troca de dinheiro… mas eles ficaram cada vez mais próximos! #Drama", "capa": "https://i2.ytimg.com/vi/qJg2NJVJYIU/hqdefault.jpg", "views": 1988, "data": 1797166825000, "fonte": "suanovela", "nome": "Sua Novela", "pt": true, "handle": "@SuaNovela-Gratuita"}, {"id": "DyuqKtsyrZo", "titulo": "Era um casamento por contrato em troca de dinheiro… mas eles ficaram cada vez mais próximos!", "capa": "https://i1.ytimg.com/vi/DyuqKtsyrZo/hqdefault.jpg", "views": 1474, "data": 1797166817000, "fonte": "suanovela", "nome": "Sua Novela", "pt": true, "handle": "@SuaNovela-Gratuita"}, {"id": "81-7sGWVhec", "titulo": "「COMPLETA」Ela fingiu ser noiva dele por dinheiro… e engravidou de verdade! 😱 #minidrama", "capa": "https://i1.ytimg.com/vi/81-7sGWVhec/hqdefault.jpg", "views": 4125, "data": 1797082221000, "fonte": "suanovela", "nome": "Sua Novela", "pt": true, "handle": "@SuaNovela-Gratuita"}, {"id": "Phc4-BYClK8", "titulo": "「COMPLETA」Flagrei meu noivo com minha irmã… e me casei com o pai dele: virei madrasta do meu ex! 😱", "capa": "https://i1.ytimg.com/vi/Phc4-BYClK8/hqdefault.jpg", "views": 18734, "data": 1796995832000, "fonte": "suanovela", "nome": "Sua Novela", "pt": true, "handle": "@SuaNovela-Gratuita"}, {"id": "D7dkq0D4M8A", "titulo": "Flagrei meu noivo com minha irmã… e me casei com o pai dele: virei madrasta do meu ex! 😱", "capa": "https://i1.ytimg.com/vi/D7dkq0D4M8A/hqdefault.jpg", "views": 839, "data": 1796994919000, "fonte": "suanovela", "nome": "Sua Novela", "pt": true, "handle": "@SuaNovela-Gratuita"}, {"id": "ohKvALunoDg", "titulo": "Flagrei meu noivo com minha irmã… e me casei com o pai dele: virei madrasta do meu ex! 😱", "capa": "https://i4.ytimg.com/vi/ohKvALunoDg/hqdefault.jpg", "views": 543, "data": 1796994037000, "fonte": "suanovela", "nome": "Sua Novela", "pt": true, "handle": "@SuaNovela-Gratuita"}, {"id": "FvOfCKoKt-U", "titulo": "Flagrei meu noivo com minha irmã… e me casei com o pai dele: virei madrasta do meu ex! 😱", "capa": "https://i3.ytimg.com/vi/FvOfCKoKt-U/hqdefault.jpg", "views": 545, "data": 1796994024000, "fonte": "suanovela", "nome": "Sua Novela", "pt": true, "handle": "@SuaNovela-Gratuita"}, {"id": "9nJHGTEcIvw", "titulo": "O noivo a traiu… e ela se casou com o bilionário que sempre a amou! 😱❤️ #MiniDrama", "capa": "https://i2.ytimg.com/vi/9nJHGTEcIvw/hqdefault.jpg", "views": 1599, "data": 1796887681000, "fonte": "suanovela", "nome": "Sua Novela", "pt": true, "handle": "@SuaNovela-Gratuita"}];
+SEMENTE_PT.forEach(function(v){ v.cat = categoriaDe(v.titulo); });
+function catalogoSemente(){ return SEMENTE_PT.slice(); }
+if (!estado.videos.length) estado.videos = catalogoSemente();
 function ehDublado(v){ return v.pt || /dublad|dubbed|portugues/.test(semAcento(v.titulo)); }
 function ehPortugues(v){ return !!v && (v.pt || /dublad|legendado|portugues/.test(semAcento(v.titulo))); }
 function videosPT(){ return estado.videos.filter(ehPortugues); }
@@ -504,12 +506,8 @@ function rssDoCanal(canal){
     if (txt.indexOf("<feed") === -1 && txt.indexOf("<entry") === -1) throw new Error("feed inválido");
     return parseFeed(txt, canal);
   }
-  var tentativas = PROXIES.map(function(p){
-    return fetchTexto(p(url), 11000).then(valido).then(function(l){
-      if (!l.length) throw new Error("feed vazio"); return l;
-    });
-  });
-  /* reserva extra: rss2json lê o mesmo feed oficial e devolve JSON */
+  var tentativas = [];
+  /* rss2json primeiro: le o mesmo feed oficial, devolve JSON com CORS (conferido 17/12/2026) */
   tentativas.push(fetchTexto("https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent(url), 11000).then(function(txt){
     var j = JSON.parse(txt);
     if (!j || j.status !== "ok" || !j.items || !j.items.length) throw new Error("rss2json vazio");
@@ -521,6 +519,11 @@ function rssDoCanal(canal){
         handle:canal.handle, cat:categoriaDe(it.title||"") };
     }).filter(Boolean);
   }).then(function(l){ if (!l.length) throw new Error("rss2json sem vídeos"); return l; }));
+  PROXIES.forEach(function(p){
+    tentativas.push(fetchTexto(p(url), 11000).then(valido).then(function(l){
+      if (!l.length) throw new Error("feed vazio"); return l;
+    }));
+  });
   return primeiraQueDer(tentativas);
 }
 function parseFeed(xml, canal){
@@ -565,10 +568,11 @@ function resolverCanalPT(canal){
     });
   });
   return primeiraQueDer(tentativas).then(function(j){
-    var m = String(j.author_url||"").match(/channel\/(UC[\w-]+)/);
-    if (!m) throw new Error("canal não resolvido");
     if (canal.esperaNome && String(j.author_name||"").indexOf(canal.esperaNome) === -1) throw new Error("canal inesperado");
-    canal.canal = m[1];
+    var m = String(j.author_url||"").match(/channel\/(UC[\w-]+)/);
+    /* oEmbed devolve author_url como @handle (nao /channel/UC...): usa o ID oficial embutido */
+    canal.canal = m ? m[1] : canal.canal;
+    if (!canal.canal) throw new Error("canal não resolvido");
     salvos[canal.handle] = m[1]; lsSet(LS.canais, salvos);
     return canal;
   });
@@ -576,10 +580,12 @@ function resolverCanalPT(canal){
 function carregarCatalogo(forcar){
   if (estado.carregando) return;
   var cache = lsGet(LS.cat, null);
-  if (cache && cache.videos && cache.videos.length && !estado.videos.length){
-    estado.videos = cache.videos.filter(ehPortugues);
+  if (cache && cache.videos && cache.videos.length){
+    var doCache = cache.videos.filter(ehPortugues);
+    if (doCache.length >= estado.videos.length) estado.videos = doCache;
     render();
   }
+  if (!estado.videos.length) estado.videos = catalogoSemente();
   if (!forcar && estado.videos.length && cache && Date.now() - (cache.quando||0) < 30*60*1000) return;
   estado.carregando = true; estado.erroCatalogo = false;
   render();
@@ -592,6 +598,7 @@ function carregarCatalogo(forcar){
     estado.carregando = false;
     var mapa = {};
     /* nunca apagar o que já tinha: o novo entra por cima do cache */
+    catalogoSemente().forEach(function(v){ mapa[v.id] = v; });
     estado.videos.filter(ehPortugues).forEach(function(v){ mapa[v.id] = v; });
     var novos = 0;
     listas.forEach(function(l){ l.forEach(function(v){ if(!ehPortugues(v)) return; novos++; if(!mapa[v.id] || v.pt) mapa[v.id] = v; }); });
@@ -601,7 +608,8 @@ function carregarCatalogo(forcar){
       estado.videos = videos; estado.tentativas = 0;
       lsSet(LS.cat, { quando:Date.now(), videos:videos });
     } else if (!estado.videos.length){
-      estado.erroCatalogo = true;
+      estado.videos = catalogoSemente();
+      estado.erroCatalogo = false;
       if (estado.tentativas < 2){
         estado.tentativas++;
         setTimeout(function(){ carregarCatalogo(true); }, 2500 * estado.tentativas);
@@ -807,7 +815,7 @@ function renderPerfil(){
   var cache = lsGet(LS.cat, null);
   var quando = cache && cache.quando ? new Date(cache.quando).toLocaleString("pt-BR") : "—";
   perfil.innerHTML =
-    '<div class="bloco"><b>MK Séries v6</b><br>Catálogo com ' + estado.videos.length + ' vídeos só em português (dublado ou legendado em português). Vídeo em inglês não entra.<br>Última atualização: ' + esc(quando) + '</div>' +
+    '<div class="bloco"><b>MK Séries v7</b><br>Catálogo com ' + estado.videos.length + ' vídeos só em português (dublado ou legendado em português). Vídeo em inglês não entra.<br>Última atualização: ' + esc(quando) + '</div>' +
     '<div class="bloco"><b>Minha lista:</b> ' + Object.keys(favoritos).length + ' séries guardadas<br><b>Continuar assistindo:</b> ' + Object.keys(progresso).length + ' séries começadas</div>' +
     '<div class="bloco">Os vídeos tocam pelo tocador oficial do YouTube, com legenda em português nos legendados. Quando uma série tiver só o começo liberado no canal, o restante fica no aplicativo oficial da empresa.</div>' +
     '<div class="bloco"><b>📺 Espelhar para TV</b><br>Transmita pelo navegador, use Chromecast pelo YouTube oficial, AirPlay no iPhone ou abra o link e o QR Code na Smart TV.<div class="tvcode"><input id="inputCodigoTV" placeholder="Código da TV (ex.: MK-...)" aria-label="Código da TV"><button class="btn claro" id="btnCodigoTV">Abrir</button></div></div>' +
@@ -1135,7 +1143,7 @@ function renderFilmes(){
    '<div class="sec"><h2>Recomendados para Você</h2></div><div class="fileira">'+rec.map(filmeCard).join("")+'</div>'+
    '<div class="sec"><h2>Novidades no Streaming</h2></div><div class="fileira">'+nov.map(filmeCard).join("")+'</div>'+
    '<div class="sec"><h2>Cinema</h2></div><div class="grade">'+cin.map(filmeCard).join("")+'</div>'+
-   '<div class="rodape">Capas e dados do catálogo público iTunes Search. Trailers pela busca oficial do YouTube; assistir somente nos streamings oficiais.<br><b>Desenvolvido por Claudinho Maceió</b> · MK Séries v6</div>';
+   '<div class="rodape">Capas e dados do catálogo público iTunes Search. Trailers pela busca oficial do YouTube; assistir somente nos streamings oficiais.<br><b>Desenvolvido por Claudinho Maceió</b> · MK Séries v7</div>';
   ligarFilmesNav();
   v.querySelectorAll("[data-filme]").forEach(function(b){b.addEventListener("click",function(){abrirFilme(b.getAttribute("data-filme"))})});
 }
