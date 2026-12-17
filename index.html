@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>MK Séries — MK v4</title>
+<title>MK Séries — MK v5</title>
 <meta name="theme-color" content="#0b0b1e">
 <meta name="description" content="MK Séries: séries curtinhas dos canais oficiais no YouTube, com catálogo que se atualiza sozinho.">
 <link rel="manifest" href="manifest.webmanifest">
@@ -167,7 +167,7 @@ body.modo-tv .player{max-height:78vh}
 <header class="topo">
   <div class="linha1">
     <div class="logo"><b>MK</b> Séries</div>
-    <span class="selo">v4</span>
+    <span class="selo">v5</span>
     <button class="btn-tut" id="btnTut">▶ Aprenda comigo</button>
   </div>
   <div class="busca"><span>🔍</span><input id="busca" type="search" placeholder="Shorts" autocomplete="off"></div>
@@ -217,7 +217,7 @@ body.modo-tv .player{max-height:78vh}
   <div class="rodape">
     Vídeos dos <b>canais oficiais</b> ReelShort, DramaBox, DramaWave, Sua Novela, NetShort, ShortMax, FreeReels e FlexTV no YouTube, pelo tocador oficial.<br>
     Quando a série tiver só o começo liberado, o restante fica no aplicativo oficial da empresa.<br>
-    <b>Desenvolvido por Claudinho Maceió</b> · MK Séries v4
+    <b>Desenvolvido por Claudinho Maceió</b> · MK Séries v5
   </div>
 </main>
 
@@ -326,7 +326,7 @@ body.modo-tv .player{max-height:78vh}
 
 <script>
 "use strict";
-/* MK Séries v4 — espelhamento para TV + catálogo somente dos canais oficiais no YouTube
+/* MK Séries v5 — espelhamento para TV + catálogo somente dos canais oficiais no YouTube
    (RSS público + tocador oficial). ReelShort @reelshortapp ·
    DramaBox @dramaboxapp + @dramaboxofficialpt (PT) ·
    DramaWave @dramawaveapp + DramaWave - Séries Emocionantes (PT) */
@@ -343,17 +343,37 @@ var CANAIS = [
   { fonte:"flextv", nome:"FlexTV", canal:"UCdGvFACExdumHTZ-asW1v0A", handle:"@FlexTV_English", pt:false }
 ];
 var PROXIES = [
-  function(u){ return "https://api.allorigins.win/raw?url=" + encodeURIComponent(u); },
   function(u){ return "https://api.codetabs.com/v1/proxy?quest=" + encodeURIComponent(u); },
-  function(u){ return "https://corsproxy.io/?url=" + encodeURIComponent(u); }
+  function(u){ return "https://api.allorigins.win/raw?url=" + encodeURIComponent(u); },
+  function(u){ return "https://corsproxy.io/?url=" + encodeURIComponent(u); },
+  function(u){ return "https://api.allorigins.win/get?url=" + encodeURIComponent(u); },
+  function(u){ return "https://cors.eu.org/" + u; },
+  function(u){ return "https://test.cors.workers.dev/?" + u; }
 ];
+function desembrulhar(txt){
+  /* allorigins /get devolve JSON com o conteúdo em "contents" */
+  var t = String(txt||"").trim();
+  if (t.charAt(0) === "{"){
+    try{ var j = JSON.parse(t); if (j && typeof j.contents === "string") return j.contents; }catch(e){}
+  }
+  return txt;
+}
+function primeiraQueDer(promessas){
+  return new Promise(function(resolve, reject){
+    var faltam = promessas.length, ultimo = null;
+    if (!faltam) return reject(new Error("sem tentativas"));
+    promessas.forEach(function(pr){
+      pr.then(resolve, function(e){ ultimo = e; if (--faltam === 0) reject(ultimo || new Error("falhou")); });
+    });
+  });
+}
 var LS = { cat:"mk-series-catalogo-v3", fav:"mk-series-favoritos-v1", prog:"mk-series-progresso-v1", canais:"mk-series-canais-pt-v1", trava:"mk-series-trava-v1", gostei:"mk-series-gostei-v1", feedback:"mk-series-feedback-v1" };
 function lsGet(k, padrao){ try{ var v = localStorage.getItem(k); return v ? JSON.parse(v) : padrao; }catch(e){ return padrao; } }
 function lsSet(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
 function esc(s){ return String(s||"").replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
 function semAcento(s){ return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,""); }
 
-var estado = { tela:"shorts", aba:"inicio", cat:"popular", fonte:null, busca:"", videos:[], carregando:false, atual:null };
+var estado = { tela:"shorts", aba:"inicio", cat:"popular", fonte:null, busca:"", videos:[], carregando:false, atual:null, erroCatalogo:false, tentativas:0 };
 var favoritos = lsGet(LS.fav, {});
 var progresso = lsGet(LS.prog, {});
 var gostei = lsGet(LS.gostei, {});
@@ -390,18 +410,31 @@ function fetchTexto(url, ms){
     }).then(resolve, reject);
   });
 }
-function rssDoCanal(canalId){
-  var url = "https://www.youtube.com/feeds/videos.xml?channel_id=" + canalId;
-  var tentativas = [url].concat(PROXIES.map(function(p){ return p(url); }));
-  var i = 0;
-  function tenta(){
-    if (i >= tentativas.length) return Promise.reject(new Error("sem acesso ao feed"));
-    return fetchTexto(tentativas[i++]).then(function(txt){
-      if (txt.indexOf("<feed") === -1 && txt.indexOf("<entry") === -1) throw new Error("feed inválido");
-      return txt;
-    }).catch(tenta);
+function rssDoCanal(canal){
+  var url = "https://www.youtube.com/feeds/videos.xml?channel_id=" + canal.canal;
+  function valido(txt){
+    txt = desembrulhar(txt);
+    if (txt.indexOf("<feed") === -1 && txt.indexOf("<entry") === -1) throw new Error("feed inválido");
+    return parseFeed(txt, canal);
   }
-  return tenta();
+  var tentativas = PROXIES.map(function(p){
+    return fetchTexto(p(url), 11000).then(valido).then(function(l){
+      if (!l.length) throw new Error("feed vazio"); return l;
+    });
+  });
+  /* reserva extra: rss2json lê o mesmo feed oficial e devolve JSON */
+  tentativas.push(fetchTexto("https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent(url), 11000).then(function(txt){
+    var j = JSON.parse(txt);
+    if (!j || j.status !== "ok" || !j.items || !j.items.length) throw new Error("rss2json vazio");
+    return j.items.map(function(it){
+      var m = String(it.link||it.guid||"").match(/[?&]v=([\w-]{6,})/);
+      if (!m) return null;
+      return { id:m[1], titulo:it.title||"", capa:it.thumbnail || ("https://i.ytimg.com/vi/" + m[1] + "/hqdefault.jpg"),
+        views:0, data:Date.parse(it.pubDate)||0, fonte:canal.fonte, nome:canal.nome, pt:!!canal.pt,
+        handle:canal.handle, cat:categoriaDe(it.title||"") };
+    }).filter(Boolean);
+  }).then(function(l){ if (!l.length) throw new Error("rss2json sem vídeos"); return l; }));
+  return primeiraQueDer(tentativas);
 }
 function parseFeed(xml, canal){
   var doc = new DOMParser().parseFromString(xml, "text/xml");
@@ -436,8 +469,15 @@ function resolverCanalPT(canal){
   var salvos = lsGet(LS.canais, {});
   if (salvos[canal.handle]) { canal.canal = salvos[canal.handle]; return Promise.resolve(canal); }
   var url = "https://www.youtube.com/oembed?url=" + encodeURIComponent("https://www.youtube.com/watch?v=" + canal.seed) + "&format=json";
-  return fetchTexto(url, 10000).then(function(txt){
-    var j = JSON.parse(txt);
+  var tentativas = [url].concat(PROXIES.map(function(p){ return p(url); })).map(function(u){
+    return fetchTexto(u, 9000).then(function(txt){
+      txt = desembrulhar(txt);
+      var j = JSON.parse(txt);
+      if (!j || !j.author_url) throw new Error("oembed inválido");
+      return j;
+    });
+  });
+  return primeiraQueDer(tentativas).then(function(j){
     var m = String(j.author_url||"").match(/channel\/(UC[\w-]+)/);
     if (!m) throw new Error("canal não resolvido");
     if (canal.esperaNome && String(j.author_name||"").indexOf(canal.esperaNome) === -1) throw new Error("canal inesperado");
@@ -449,29 +489,43 @@ function resolverCanalPT(canal){
 function carregarCatalogo(forcar){
   if (estado.carregando) return;
   var cache = lsGet(LS.cat, null);
-  if (cache && cache.videos && cache.videos.length){
+  if (cache && cache.videos && cache.videos.length && !estado.videos.length){
     estado.videos = cache.videos;
     render();
-    if (!forcar && Date.now() - (cache.quando||0) < 30*60*1000) return;
   }
-  estado.carregando = true;
-  if (!estado.videos.length) mostrarEstado("🍿", "Carregando as séries dos canais oficiais...");
+  if (!forcar && estado.videos.length && cache && Date.now() - (cache.quando||0) < 30*60*1000) return;
+  estado.carregando = true; estado.erroCatalogo = false;
+  render();
   var jobs = CANAIS.map(function(canal){
     var pronto = canal.canal ? Promise.resolve(canal) : resolverCanalPT(canal);
-    return pronto.then(function(c){ return rssDoCanal(c.canal).then(function(xml){ return parseFeed(xml, c); }); })
+    return pronto.then(function(c){ return rssDoCanal(c); })
                  .catch(function(){ return []; });
   });
   Promise.all(jobs).then(function(listas){
     estado.carregando = false;
     var mapa = {};
-    listas.forEach(function(l){ l.forEach(function(v){ if(!mapa[v.id] || v.pt) mapa[v.id] = v; }); });
-    var videos = Object.keys(mapa).map(function(k){ return mapa[k]; });
-    if (videos.length){
-      estado.videos = videos;
+    /* nunca apagar o que já tinha: o novo entra por cima do cache */
+    estado.videos.forEach(function(v){ mapa[v.id] = v; });
+    var novos = 0;
+    listas.forEach(function(l){ l.forEach(function(v){ novos++; if(!mapa[v.id] || v.pt) mapa[v.id] = v; }); });
+    var videos = Object.keys(mapa).map(function(k){ return mapa[k]; })
+      .sort(function(a,b){ return (b.data||0) - (a.data||0); }).slice(0, 220);
+    if (novos > 0){
+      estado.videos = videos; estado.tentativas = 0;
       lsSet(LS.cat, { quando:Date.now(), videos:videos });
+    } else if (!estado.videos.length){
+      estado.erroCatalogo = true;
+      if (estado.tentativas < 2){
+        estado.tentativas++;
+        setTimeout(function(){ carregarCatalogo(true); }, 2500 * estado.tentativas);
+      }
     }
     render();
-  }).catch(function(){ estado.carregando = false; render(); });
+  }).catch(function(){
+    estado.carregando = false;
+    if (!estado.videos.length) estado.erroCatalogo = true;
+    render();
+  });
 }
 
 function filtrar(){
@@ -503,10 +557,26 @@ function filtrar(){
 }
 
 var $ = function(id){ return document.getElementById(id); };
-function mostrarEstado(icone, texto){
+function mostrarEstado(icone, texto, botao){
   var e = $("estado");
-  e.innerHTML = '<div class="grande">' + icone + '</div>' + esc(texto);
+  e.innerHTML = '<div class="grande">' + icone + '</div>' + esc(texto) +
+    (botao ? '<div style="margin-top:14px"><button class="btn gold" id="btnEstadoAcao">' + esc(botao.rotulo) + '</button></div>' : "");
   e.classList.remove("oculto");
+  if (botao){
+    var b = $("btnEstadoAcao");
+    if (b) b.addEventListener("click", botao.acao);
+  }
+}
+function tentarDeNovo(){
+  estado.tentativas = 0; estado.erroCatalogo = false;
+  carregarCatalogo(true);
+}
+function limparFiltros(){
+  estado.fonte = null; estado.cat = "popular"; estado.busca = "";
+  var busca = $("busca"); if (busca) busca.value = "";
+  document.querySelectorAll("#fontes .fonte").forEach(function(x){ x.classList.remove("sel"); });
+  document.querySelectorAll("#chips .chip").forEach(function(x){ x.classList.toggle("ativo", x.getAttribute("data-cat") === "popular"); });
+  escolherAba("inicio");
 }
 function cardHTML(v, extra){
   var fav = !!favoritos[v.id];
@@ -558,7 +628,13 @@ function render(){
   if (estado.tela === "filmes"){ renderFilmes(); return; }
   if (estado.tela === "perfil"){ estadoEl.classList.add("oculto"); renderPerfil(); return; }
   if (estado.aba === "plataforma" && !estado.busca){
-    estadoEl.classList.add("oculto"); $("tituloSecao").textContent="Plataformas oficiais";
+    $("tituloSecao").textContent="Plataformas oficiais";
+    if (!estado.videos.length){
+      if (estado.carregando || !estado.erroCatalogo) mostrarEstado("🍿", "Carregando as séries dos canais oficiais...");
+      else mostrarEstado("📡", "Não consegui carregar o catálogo agora. Confira a internet e tente de novo.", { rotulo:"↻ Tentar de novo", acao:tentarDeNovo });
+      return;
+    }
+    estadoEl.classList.add("oculto");
     var plats=[["reelshort","ReelShort"],["dramabox","DramaBox"],["dramawave","DramaWave"],["suanovela","Sua Novela"],["netshort","NetShort"],["shortmax","ShortMax"],["freereels","FreeReels"],["flextv","FlexTV"]];
     catgrade.innerHTML=plats.map(function(x){var n=estado.videos.filter(function(v){return v.fonte===x[0]}).length;return '<button class="catbtn" data-plat="'+x[0]+'" style="background:linear-gradient(120deg,#6c5ce7,#e84393)">'+x[1]+'<br><small>'+n+' vídeos recentes</small></button>'}).join("");
     catgrade.classList.remove("oculto");
@@ -585,12 +661,17 @@ function render(){
     return;
   }
   if (estado.aba === "categorias" && !estado.busca){
-    estadoEl.classList.add("oculto");
     $("tituloSecao").textContent = "Categorias";
+    if (!estado.videos.length){
+      if (estado.carregando || !estado.erroCatalogo) mostrarEstado("🍿", "Carregando as séries dos canais oficiais...");
+      else mostrarEstado("📡", "Não consegui carregar o catálogo agora. Confira a internet e tente de novo.", { rotulo:"↻ Tentar de novo", acao:tentarDeNovo });
+      return;
+    }
+    estadoEl.classList.add("oculto");
     var cores = { romance:"linear-gradient(120deg,#e84393,#fd79a8)", vinganca:"linear-gradient(120deg,#d63031,#e17055)", traicao:"linear-gradient(120deg,#6c5ce7,#a29bfe)", mafia:"linear-gradient(120deg,#2d3436,#636e72)", ceo:"linear-gradient(120deg,#b8860b,#f5c542)", guerra:"linear-gradient(120deg,#0984e3,#00cec9)", familia:"linear-gradient(120deg,#00b894,#55efc4)" };
     catgrade.innerHTML = Object.keys(cores).map(function(c){
       var n = estado.videos.filter(function(v){ return v.cat === c; }).length;
-      return '<button class="catbtn" data-catbtn="' + c + '" style="background:' + cores[c] + '">' + CAT_NOME[c] + '<br><small style="font-size:13px;font-weight:700">' + n + ' séries</small></button>';
+      return '<button class="catbtn" data-catbtn="' + c + '" style="background:' + cores[c] + '">' + CAT_NOME[c] + '<br><small style="font-size:13px;font-weight:700">' + (n ? n + ' séries' : 'chegando já já') + '</small></button>';
     }).join("");
     catgrade.classList.remove("oculto");
     catgrade.querySelectorAll("[data-catbtn]").forEach(function(b){
@@ -612,10 +693,21 @@ function render(){
       ligarCards(gradeCont);
     }
   }
+  if (!lista.length && estado.videos.length && !estado.busca && (estado.fonte || estado.cat !== "popular" || estado.aba === "dublado")){
+    /* filtro combinado zerou (ex.: Vingança + ReelShort): mostra o mais perto, sem tela vazia */
+    var fonteAntes = estado.fonte, catAntes = estado.cat, abaAntes = estado.aba;
+    estado.fonte = null; lista = filtrar();
+    if (!lista.length){ estado.cat = "popular"; lista = filtrar(); }
+    if (!lista.length && estado.aba === "dublado"){ estado.aba = "inicio"; lista = filtrar(); }
+    estado.fonte = fonteAntes; estado.cat = catAntes; estado.aba = abaAntes;
+    if (lista.length){
+      $("tituloSecao").textContent += " — mostrando as mais parecidas";
+    }
+  }
   if (!lista.length){
-    if (estado.carregando) mostrarEstado("🍿", "Carregando as séries dos canais oficiais...");
-    else if (!estado.videos.length) mostrarEstado("📡", "Não consegui carregar o catálogo agora. Confira a internet e toque em atualizar no Perfil.");
-    else mostrarEstado("🔍", "Nenhuma série encontrada aqui. Tente outra busca ou categoria.");
+    if (estado.carregando || (!estado.videos.length && !estado.erroCatalogo)) mostrarEstado("🍿", "Carregando as séries dos canais oficiais...");
+    else if (!estado.videos.length) mostrarEstado("📡", "Não consegui carregar o catálogo agora. Confira a internet e tente de novo.", { rotulo:"↻ Tentar de novo", acao:tentarDeNovo });
+    else mostrarEstado("🔍", "Nenhuma série encontrada aqui. Tente outra busca ou categoria.", { rotulo:"Limpar filtros e ver tudo", acao:limparFiltros });
     return;
   }
   estadoEl.classList.add("oculto");
@@ -627,7 +719,7 @@ function renderPerfil(){
   var cache = lsGet(LS.cat, null);
   var quando = cache && cache.quando ? new Date(cache.quando).toLocaleString("pt-BR") : "—";
   perfil.innerHTML =
-    '<div class="bloco"><b>MK Séries v4</b><br>Catálogo com ' + estado.videos.length + ' vídeos dos canais oficiais ReelShort, DramaBox e DramaWave no YouTube.<br>Última atualização: ' + esc(quando) + '</div>' +
+    '<div class="bloco"><b>MK Séries v5</b><br>Catálogo com ' + estado.videos.length + ' vídeos dos canais oficiais ReelShort, DramaBox e DramaWave no YouTube.<br>Última atualização: ' + esc(quando) + '</div>' +
     '<div class="bloco"><b>Minha lista:</b> ' + Object.keys(favoritos).length + ' séries guardadas<br><b>Continuar assistindo:</b> ' + Object.keys(progresso).length + ' séries começadas</div>' +
     '<div class="bloco">Os vídeos tocam pelo tocador oficial do YouTube. Quando uma série tiver só o começo liberado no canal, o restante fica no aplicativo oficial da empresa.</div>' +
     '<div class="bloco"><b>📺 Espelhar para TV</b><br>Transmita pelo navegador, use Chromecast pelo YouTube oficial, AirPlay no iPhone ou abra o link e o QR Code na Smart TV.<div class="tvcode"><input id="inputCodigoTV" placeholder="Código da TV (ex.: MK-...)" aria-label="Código da TV"><button class="btn claro" id="btnCodigoTV">Abrir</button></div></div>' +
@@ -635,7 +727,7 @@ function renderPerfil(){
     '<button class="btn gold" id="btnAtualizar" style="width:100%;margin-bottom:10px">↻ Atualizar catálogo agora</button>' +
     '<button class="btn claro" id="btnLimpar" style="width:100%">Limpar lista e progresso</button>';
   perfil.classList.remove("oculto");
-  $("btnAtualizar").addEventListener("click", function(){ carregarCatalogo(true); });
+  $("btnAtualizar").addEventListener("click", function(){ tentarDeNovo(); toast("Atualizando o catálogo..."); });
   $("btnTVPerfil").addEventListener("click", function(){ abrirEspelharTV(); });
   $("btnCodigoTV").addEventListener("click", function(){ abrirComCodigoTV($("inputCodigoTV").value); });
   $("btnLimpar").addEventListener("click", function(){
@@ -953,7 +1045,7 @@ function renderFilmes(){
    '<div class="sec"><h2>Recomendados para Você</h2></div><div class="fileira">'+rec.map(filmeCard).join("")+'</div>'+
    '<div class="sec"><h2>Novidades no Streaming</h2></div><div class="fileira">'+nov.map(filmeCard).join("")+'</div>'+
    '<div class="sec"><h2>Cinema</h2></div><div class="grade">'+cin.map(filmeCard).join("")+'</div>'+
-   '<div class="rodape">Capas e dados do catálogo público iTunes Search. Trailers pela busca oficial do YouTube; assistir somente nos streamings oficiais.<br><b>Desenvolvido por Claudinho Maceió</b> · MK Séries v4</div>';
+   '<div class="rodape">Capas e dados do catálogo público iTunes Search. Trailers pela busca oficial do YouTube; assistir somente nos streamings oficiais.<br><b>Desenvolvido por Claudinho Maceió</b> · MK Séries v5</div>';
   ligarFilmesNav();
   v.querySelectorAll("[data-filme]").forEach(function(b){b.addEventListener("click",function(){abrirFilme(b.getAttribute("data-filme"))})});
 }
